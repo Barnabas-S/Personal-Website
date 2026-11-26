@@ -1,3 +1,7 @@
+/* Aurora Calendar demo on projects/aurora-calendar.html: a simulation of the
+   app's email-to-event flow. No email is read and no model runs; each email's
+   result is scripted below, and nothing leaves the browser. The copy on the
+   page and the strings here say so, so keep them honest if this changes. */
 (() => {
     'use strict';
 
@@ -39,8 +43,17 @@
         return whole + ':' + String(mins).padStart(2, '0');
     }
 
-    function fmtRange(s, d) {
-        return fmtTime(DAY_START + s) + ' - ' + fmtTime(DAY_START + s + d);
+    // Shown as "15:00–16:00"; read out (aria-labels, status) as "15:00 to 16:00".
+    function fmtRange(s, d, sep = '–') {
+        return fmtTime(DAY_START + s) + sep + fmtTime(DAY_START + s + d);
+    }
+
+    function spokenRange(s, d) {
+        return fmtRange(s, d, ' to ');
+    }
+
+    function spokenTimeOf(el) {
+        return spokenRange(getNum(el, '--s'), getNum(el, '--d'));
     }
 
     function getNum(el, prop) {
@@ -58,7 +71,7 @@
         el.querySelector('.aurora-ev-time').textContent = fmtRange(s, d);
         el.classList.toggle('aurora-event--short', d < 0.75);
         el.setAttribute('aria-label',
-            title + ', ' + DAYS[dayIndexOf(el)] + ' ' + fmtRange(s, d) +
+            title + ', ' + DAYS[dayIndexOf(el)] + ' ' + spokenRange(s, d) +
             '. Drag or use arrow keys to move.');
     }
 
@@ -67,7 +80,21 @@
         const clamped = Math.max(0, Math.min(DAY_HOURS - d, Math.round(s * 2) / 2));
         const col = body.querySelector('.aurora-col[data-day="' + day + '"]');
         if (!col) return;
-        if (el.parentElement !== col) col.appendChild(el);
+        if (el.parentElement !== col) {
+            const hadFocus = document.activeElement === el;
+            col.appendChild(el);
+            // Moving the element drops its focus and its pointer capture; give
+            // both back, so arrow keys keep working and the release still
+            // reaches the demo wherever it happens.
+            if (hadFocus) el.focus({ preventScroll: true });
+            if (drag && drag.el === el) {
+                try {
+                    el.setPointerCapture(drag.pointerId);
+                } catch (e) {
+                    // The pointer is already up; the window listeners end the drag.
+                }
+            }
+        }
         el.style.setProperty('--s', String(clamped));
         refreshEvent(el);
     }
@@ -76,6 +103,9 @@
         const el = document.createElement('div');
         el.className = 'aurora-event aurora-event--email';
         el.tabIndex = 0;
+        // Named by refreshEvent(); a role lets that name reach screen readers.
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-roledescription', 'draggable event');
         el.style.setProperty('--s', String(prop.start));
         el.style.setProperty('--d', String(prop.dur));
         const title = document.createElement('span');
@@ -90,7 +120,9 @@
         return el;
     }
 
-    function setEmailState(emailBtn, text) {
+    // kind records the outcome for the stylesheet: scanning, proposed (celadon,
+    // still waiting for approval), added, none or dismissed.
+    function setEmailState(emailBtn, text, kind) {
         let state = emailBtn.querySelector('.aurora-state');
         if (!text) {
             if (state) state.remove();
@@ -102,6 +134,7 @@
             emailBtn.appendChild(state);
         }
         state.textContent = text;
+        state.dataset.kind = kind;
     }
 
     function queueEl() {
@@ -129,7 +162,7 @@
 
         const src = document.createElement('span');
         src.className = 'aurora-prop-src';
-        src.textContent = 'From: ' + prop.source;
+        src.textContent = 'From ' + prop.source;
 
         const actions = document.createElement('div');
         actions.className = 'aurora-prop-actions';
@@ -156,23 +189,24 @@
             return;
         }
         emailBtn.classList.add('is-scanning');
-        setEmailState(emailBtn, 'Scanning with local LLM…');
-        announce('Scanning email on-device. Nothing leaves this page.');
+        // Nothing is parsed here: each email's result is scripted (PROPOSALS).
+        setEmailState(emailBtn, 'Scanning (simulated)…', 'scanning');
+        announce('Simulated scan. Nothing leaves this page.');
         const timer = setTimeout(() => {
             timers.delete(timer);
             emailBtn.classList.remove('is-scanning');
             const prop = PROPOSALS[id];
             if (!prop) {
                 emailBtn.classList.add('is-done');
-                setEmailState(emailBtn, 'No event found - nothing added');
-                announce('The model found no event in that email, so nothing was added.');
+                setEmailState(emailBtn, 'No event found, nothing added', 'none');
+                announce('No event in that email, so nothing was added.');
                 return;
             }
             emailBtn.classList.add('is-done');
-            setEmailState(emailBtn, 'Proposed - waiting for your review');
+            setEmailState(emailBtn, 'Proposed, waiting for your review', 'proposed');
             addProposalCard(id, prop);
-            announce('Proposed "' + prop.title + '" for ' + DAYS[prop.day] +
-                ' ' + fmtRange(prop.start, prop.dur) + '. Approve it in the review queue.');
+            announce('Proposed "' + prop.title + '" for ' + DAYS[prop.day] + ' ' +
+                spokenRange(prop.start, prop.dur) + '. Approve or dismiss it in the review queue.');
         }, reduceMotion ? 250 : 1000);
         timers.add(timer);
     }
@@ -197,10 +231,10 @@
             const prop = PROPOSALS[id];
             card.remove();
             updateQueueEmpty();
-            setEmailState(emailFor(id), '✓ Added to calendar');
+            setEmailState(emailFor(id), '✓ Added to calendar', 'added');
             const el = createEvent(prop);
-            announce('"' + prop.title + '" added to ' + DAYS[prop.day] +
-                ' ' + fmtRange(prop.start, prop.dur) + '. Try dragging it.');
+            announce('"' + prop.title + '" added to ' + DAYS[prop.day] + ' ' +
+                spokenRange(prop.start, prop.dur) + '. Try dragging it.');
             el.focus({ preventScroll: true });
             return;
         }
@@ -213,8 +247,11 @@
             updateQueueEmpty();
             const email2 = emailFor(id);
             email2.classList.remove('is-done');
-            setEmailState(email2, 'Dismissed - click to scan again');
+            setEmailState(email2, 'Dismissed. Click to scan again', 'dismissed');
             announce('Proposal dismissed. Nothing was added to the calendar.');
+            // The Dismiss button is gone; focus goes to the email it came
+            // from, which can be scanned again.
+            email2.focus({ preventScroll: true });
             return;
         }
 
@@ -239,14 +276,20 @@
         const el = ev.target.closest('.aurora-event');
         if (!el || ev.button > 0) return;
         const rect = el.getBoundingClientRect();
-        drag = { el, offsetY: ev.clientY - rect.top, moved: false };
+        drag = { el, pointerId: ev.pointerId, offsetY: ev.clientY - rect.top, moved: false };
         el.setPointerCapture(ev.pointerId);
         ev.preventDefault();
         el.focus({ preventScroll: true });
     });
 
     demo.addEventListener('pointermove', (ev) => {
-        if (!drag) return;
+        if (!drag || ev.pointerId !== drag.pointerId) return;
+        // A mouse or pen with no button held has been released somewhere the
+        // page did not hear about: the drag is over.
+        if (ev.pointerType !== 'touch' && ev.buttons === 0) {
+            endDrag();
+            return;
+        }
         const cols = [...body.querySelectorAll('.aurora-col')];
         let day = dayIndexOf(drag.el);
         cols.forEach((col) => {
@@ -267,13 +310,14 @@
         if (drag.moved) {
             const title = drag.el.querySelector('.aurora-ev-title').textContent;
             announce('"' + title + '" moved to ' + DAYS[dayIndexOf(drag.el)] + ' ' +
-                drag.el.querySelector('.aurora-ev-time').textContent + '.');
+                spokenTimeOf(drag.el) + '.');
         }
         drag = null;
     }
 
-    demo.addEventListener('pointerup', endDrag);
-    demo.addEventListener('pointercancel', endDrag);
+    // On the window, so a release outside the demo still ends the drag.
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
     // ---- Keyboard moves ----
 
@@ -292,7 +336,7 @@
             ev.preventDefault();
             const title = el.querySelector('.aurora-ev-title').textContent;
             announce('"' + title + '" moved to ' + DAYS[dayIndexOf(el)] + ' ' +
-                el.querySelector('.aurora-ev-time').textContent + '.');
+                spokenTimeOf(el) + '.');
         }
     });
 

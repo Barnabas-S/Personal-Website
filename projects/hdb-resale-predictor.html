@@ -3,78 +3,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Singapore HDB Resale Price Predictor | Barnabas Sng</title>
-    <meta name="description" content="A gradient boosted regression model that predicts future resale prices of Singapore HDB flats.">
+    <title>Singapore HDB resale price predictor, Barnabas Sng</title>
+    <meta name="description" content="An XGBoost model that estimates Singapore HDB resale prices from a flat’s features, built on a dataset of 157,681 transactions from January 2017 to July 2023.">
+    <meta name="theme-color" content="#13201c">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:title" content="Singapore HDB resale price predictor, Barnabas Sng">
+    <meta property="og:description" content="An XGBoost model that estimates Singapore HDB resale prices from a flat’s features, built on a dataset of 157,681 transactions from January 2017 to July 2023.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://barnabassng.com/projects/hdb-resale-predictor.html">
+    <meta property="og:image" content="https://barnabassng.com/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Barnabas Sng: a mathematics and computer science graduate from the National University of Singapore">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html#about">About</a></li>
-                <li><a href="../index.html#projects">Projects</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="wrap">
+            <a class="site-name" href="../index.html">Barnabas Sng</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                    <li class="nav-resume"><a href="../files/Barnabas_Sng_resume.pdf">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
+        <div class="wrap">
 
-        <section class="project-hero">
-            <div class="section-inner">
-                <span class="tag">Machine Learning</span>
-                <h1>Singapore HDB Resale Price Predictor</h1>
-                <p class="tagline">
-                    A gradient boosted regression model that predicts future resale prices
-                    of Singapore HDB flats from historical transaction data.
+            <header class="project-head">
+                <p class="crumb"><span class="crumb-home"><a href="../index.html">Barnabas Sng</a><span class="crumb-sep" aria-hidden="true">/</span></span><a href="../index.html#projects">Projects</a></p>
+                <h1>Singapore HDB resale price predictor</h1>
+                <p class="lede">
+                    My first machine-learning project, from 2023: a gradient-boosted model that
+                    estimates an HDB flat’s resale price from its features, built on a dataset of
+                    157,681 resale transactions.
                 </p>
+                <dl class="facts">
+                    <div>
+                        <dt>Data</dt>
+                        <dd>data.gov.sg resale transactions, January 2017 to July 2023</dd>
+                    </div>
+                    <div>
+                        <dt>Model</dt>
+                        <dd>XGBoost regressor, up to 1,000 trees with early stopping</dd>
+                    </div>
+                    <div>
+                        <dt>Result</dt>
+                        <dd>Test RMSE of about $48,080, against a median price of $455,000</dd>
+                    </div>
+                    <div>
+                        <dt>Code</dt>
+                        <dd><a href="https://github.com/BarnabasSng/Singapore-HDB-Resale-Prices">Jupyter notebook on GitHub</a></dd>
+                    </div>
+                </dl>
+            </header>
+
+            <section class="project-stage" aria-labelledby="storeys-title">
+                <div class="stage-intro">
+                    <h2 id="storeys-title">Higher floors, higher prices</h2>
+                    <p>
+                        The median resale price for each storey band and flat type, from January 2017
+                        to July 2023. Hover over or tap a point to read it; the table under the chart has every value.
+                    </p>
+                </div>
+                <figure class="storeys storeys--stage" id="storeys">
+                    <div class="storeys-plot needs-js" role="img"
+                         aria-label="Line chart of the median HDB resale price against storey, one line for each flat type. Every line rises with the storey: on storeys 1 to 3 prices range from $240,000 for 2-room flats to $640,000 for executive flats, and on storeys 46 to 48 they reach $1,030,000 for 4-room and $1,210,000 for 5-room flats."></div>
+                    <p class="storeys-readout needs-js" aria-hidden="true"></p>
+                    <figcaption class="fig-caption">
+                        Each point rests on at least 10 sales; bands with fewer sales of a type are left
+                        out, which is why some lines stop early and storeys 49 to 51 have no points.
+                        <details class="numbers">
+                            <summary><span class="when-closed">Show the numbers</span><span class="when-open">Hide the numbers</span></summary>
+                            <div class="scroll">
+<!-- gen:storeys -->
+<table data-storeys>
+<caption class="sr-only">Median HDB resale price by storey band and flat type, January 2017 to July 2023. A dash marks a band with fewer than 10 sales of that type.</caption>
+<thead><tr><th scope="col">Storeys</th><th scope="col">2-room</th><th scope="col">3-room</th><th scope="col">4-room</th><th scope="col">5-room</th><th scope="col">Executive</th></tr></thead>
+<tbody>
+<tr><th scope="row">1&ndash;3</th><td data-n="413">$240,000</td><td data-n="7490">$300,000</td><td data-n="11122">$410,000</td><td data-n="6036">$500,000</td><td data-n="2739">$640,000</td></tr>
+<tr><th scope="row">4&ndash;6</th><td data-n="549">$241,000</td><td data-n="9547">$315,000</td><td data-n="14667">$433,000</td><td data-n="8228">$525,000</td><td data-n="3268">$659,499</td></tr>
+<tr><th scope="row">7&ndash;9</th><td data-n="571">$250,000</td><td data-n="8382">$323,000</td><td data-n="13775">$450,000</td><td data-n="7920">$540,000</td><td data-n="2416">$668,000</td></tr>
+<tr><th scope="row">10&ndash;12</th><td data-n="459">$258,000</td><td data-n="6982">$330,000</td><td data-n="12344">$457,000</td><td data-n="7233">$550,000</td><td data-n="2355">$680,000</td></tr>
+<tr><th scope="row">13&ndash;15</th><td data-n="270">$262,000</td><td data-n="2354">$360,000</td><td data-n="6783">$487,888</td><td data-n="4803">$564,000</td><td data-n="848">$650,000</td></tr>
+<tr><th scope="row">16&ndash;18</th><td data-n="140">$273,000</td><td data-n="1045">$398,000</td><td data-n="3203">$518,000</td><td data-n="2437">$610,000</td><td data-n="300">$675,000</td></tr>
+<tr><th scope="row">19&ndash;21</th><td data-n="75">$280,000</td><td data-n="458">$435,000</td><td data-n="1276">$610,000</td><td data-n="1135">$690,000</td><td data-n="63">$800,000</td></tr>
+<tr><th scope="row">22&ndash;24</th><td data-n="37">$310,000</td><td data-n="270">$475,000</td><td data-n="987">$642,000</td><td data-n="871">$715,000</td><td data-n="23">$996,000</td></tr>
+<tr><th scope="row">25&ndash;27</th><td data-n="16">$304,500</td><td data-n="190">$548,000</td><td data-n="670">$735,000</td><td data-n="434">$830,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">28&ndash;30</th><td>&ndash;</td><td data-n="114">$588,000</td><td data-n="462">$800,000</td><td data-n="259">$910,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">31&ndash;33</th><td>&ndash;</td><td data-n="81">$620,000</td><td data-n="260">$830,000</td><td data-n="104">$1,012,500</td><td>&ndash;</td></tr>
+<tr><th scope="row">34&ndash;36</th><td>&ndash;</td><td data-n="62">$608,500</td><td data-n="259">$850,000</td><td data-n="97">$1,053,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">37&ndash;39</th><td>&ndash;</td><td data-n="70">$612,500</td><td data-n="206">$860,000</td><td data-n="94">$1,039,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">40&ndash;42</th><td>&ndash;</td><td data-n="24">$659,000</td><td data-n="103">$883,000</td><td data-n="55">$1,138,888</td><td>&ndash;</td></tr>
+<tr><th scope="row">43&ndash;45</th><td>&ndash;</td><td>&ndash;</td><td data-n="39">$985,000</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><th scope="row">46&ndash;48</th><td>&ndash;</td><td>&ndash;</td><td data-n="23">$1,030,000</td><td data-n="11">$1,210,000</td><td>&ndash;</td></tr>
+</tbody>
+</table>
+<!-- /gen:storeys -->
+                            </div>
+                        </details>
+                    </figcaption>
+                </figure>
+            </section>
+
+            <section class="side" aria-labelledby="storey-title">
+                <div class="side-head">
+                    <h2 id="storey-title">Median price rises with storey band</h2>
+                    <p>
+                        Median resale price by storey band across all 157,681 transactions. Prices
+                        climb from $410,000 on storeys 1 to 3 to $1,110,000 on storeys 49 to 51, but
+                        the top bands rest on very few sales.
+                    </p>
+                </div>
+                <figure class="side-body chart-block">
+<!-- gen:tower-page -->
+<table class="bars bars--with-n bars--tower" id="tower-page" style="--mf:0.3792;--gf:0.2083">
+<caption class="sr-only">Median HDB resale price and number of sales by storey band, January 2017 to July 2023</caption>
+<colgroup><col class="c-label"><col class="c-track"><col class="c-value"><col class="c-n"></colgroup>
+<thead><tr><th scope="col">Storeys</th><th scope="col"><span aria-hidden="true">Median resale price</span></th><th scope="col" class="value"><span class="sr-only">Median resale price</span></th><th scope="col" class="n">Sales</th></tr></thead>
+<tbody>
+<tr style="--f:0.9250;--o:0.32"><th scope="row">49–51</th><td class="track"><span class="bar"></span></td><td class="value">$1,110,000</td><td class="n">13</td></tr>
+<tr style="--f:0.8762;--o:0.40"><th scope="row">46–48</th><td class="track"><span class="bar"></span></td><td class="value">$1,051,400</td><td class="n">36</td></tr>
+<tr style="--f:0.8208;--o:0.43"><th scope="row">43–45</th><td class="track"><span class="bar"></span></td><td class="value">$985,000</td><td class="n">51</td></tr>
+<tr style="--f:0.7604;--o:0.53"><th scope="row">40–42</th><td class="track"><span class="bar"></span></td><td class="value">$912,500</td><td class="n">182</td></tr>
+<tr style="--f:0.7325;--o:0.59"><th scope="row">37–39</th><td class="track"><span class="bar"></span></td><td class="value">$879,000</td><td class="n">370</td></tr>
+<tr style="--f:0.7179;--o:0.60"><th scope="row">34–36</th><td class="track"><span class="bar"></span></td><td class="value">$861,444</td><td class="n">418</td></tr>
+<tr style="--f:0.6983;--o:0.60"><th scope="row">31–33</th><td class="track"><span class="bar"></span></td><td class="value">$838,000</td><td class="n">445</td></tr>
+<tr style="--f:0.6737;--o:0.65"><th scope="row">28–30</th><td class="track"><span class="bar"></span></td><td class="value">$808,500</td><td class="n">844</td></tr>
+<tr style="--f:0.6021;--o:0.69"><th scope="row">25–27</th><td class="track"><span class="bar"></span></td><td class="value">$722,500</td><td class="n">1,314</td></tr>
+<tr style="--f:0.5353;--o:0.73"><th scope="row">22–24</th><td class="track"><span class="bar"></span></td><td class="value">$642,400</td><td class="n">2,188</td></tr>
+<tr style="--f:0.5125;--o:0.75"><th scope="row">19–21</th><td class="track"><span class="bar"></span></td><td class="value">$615,000</td><td class="n">3,007</td></tr>
+<tr style="--f:0.4417;--o:0.82"><th scope="row">16–18</th><td class="track"><span class="bar"></span></td><td class="value">$530,000</td><td class="n">7,125</td></tr>
+<tr style="--f:0.4125;--o:0.88"><th scope="row">13–15</th><td class="track"><span class="bar"></span></td><td class="value">$495,000</td><td class="n">15,058</td></tr>
+<tr style="--f:0.3817;--o:0.94"><th scope="row">10–12</th><td class="track"><span class="bar"></span></td><td class="value">$458,000</td><td class="n">29,411</td></tr>
+<tr style="--f:0.3708;--o:0.94"><th scope="row">7–9</th><td class="track"><span class="bar"></span></td><td class="value">$445,000</td><td class="n">33,094</td></tr>
+<tr style="--f:0.3583;--o:0.95"><th scope="row">4–6</th><td class="track"><span class="bar"></span></td><td class="value">$430,000</td><td class="n">36,297</td></tr>
+<tr style="--f:0.3417;--o:0.93"><th scope="row">1–3</th><td class="track"><span class="bar"></span></td><td class="value">$410,000</td><td class="n">27,828</td></tr>
+</tbody>
+<tfoot aria-hidden="true"><tr><td></td><td class="ticks"><span class="tick" style="--t:0.0000">$0</span><span class="tick" style="--t:0.2083">$250k</span><span class="tick" style="--t:0.4167">$500k</span><span class="tick" style="--t:0.6250">$750k</span><span class="tick" style="--t:0.8333">$1M</span></td><td></td><td></td></tr></tfoot>
+</table>
+<!-- /gen:tower-page -->
+                    <figcaption class="chart-legend">
+                        <span><span class="swatch"></span>Median price</span>
+                        <span><span class="swatch swatch--faint"></span>Fainter bars rest on fewer sales</span>
+                        <span><span class="swatch swatch--median"></span>Median of all sales, $455,000</span>
+                    </figcaption>
+                </figure>
+            </section>
+
+            <section class="side" aria-labelledby="method-title">
+                <div class="side-head">
+                    <h2 id="method-title">Method</h2>
+                </div>
+                <div class="side-body">
+                    <p>
+                        <b class="run-in">Data.</b> Resale transactions from data.gov.sg, January
+                        2017 to July 2023, merged with HDB’s property information by block and
+                        street. That gives 157,681 transactions, each with the flat’s details and
+                        the block’s amenities.
+                    </p>
+                    <p><b class="run-in">Features.</b> For each sale:</p>
+                    <ul>
+                        <li>Town, flat type and flat model, one-hot encoded</li>
+                        <li>Storey range, encoded as an ordinal so that higher bands rank higher</li>
+                        <li>Floor area</li>
+                        <li>Remaining lease, converted from years and months into a number of years</li>
+                        <li>Amenity flags for the block: commercial units, a market or hawker centre, a multi-storey car park, a precinct pavilion and miscellaneous</li>
+                    </ul>
+                    <p>
+                        <b class="run-in">Training.</b> The data was split at random, 70/15/15, into
+                        training, validation and test sets, rather than by date. Scaling used a
+                        StandardScaler fit on the training split only, so the scaler never saw
+                        validation or test data. The model is an XGBoost regressor with up to 1,000
+                        trees, stopped early once the validation error stopped improving.
+                    </p>
+                    <p class="built">Built with Python, pandas, XGBoost, scikit-learn, matplotlib and seaborn, in a Jupyter notebook.</p>
+                    <p class="link-line"><a href="https://github.com/BarnabasSng/Singapore-HDB-Resale-Prices">Read the notebook on GitHub</a></p>
+                </div>
+            </section>
+
+            <section class="side" aria-labelledby="results-title">
+                <div class="side-head">
+                    <h2 id="results-title">Results</h2>
+                </div>
+                <div class="side-body">
+                    <dl class="result-figures">
+                        <div>
+                            <dt>Test RMSE</dt>
+                            <dd>$48,080<small>approximate, on the held-out test set</small></dd>
+                        </div>
+                        <div>
+                            <dt>Median resale price</dt>
+                            <dd>$455,000<small>across the whole dataset</small></dd>
+                        </div>
+                        <div>
+                            <dt>Floor area and price</dt>
+                            <dd>0.61<small>correlation coefficient</small></dd>
+                        </div>
+                    </dl>
+                    <p>
+                        Counted by how often each feature is used in a split, XGBoost ranked
+                        <strong>remaining lease</strong>, <strong>floor area</strong> and
+                        <strong>storey range</strong> highest. Split counts favour numeric features
+                        over one-hot columns, so this ranks how often a feature is used, not how
+                        much it moves the price.
+                    </p>
+                </div>
+            </section>
+
+            <section class="side" aria-labelledby="more-charts-title">
+                <div class="side-head">
+                    <h2 id="more-charts-title">Price by lease and flat type</h2>
+                    <p>
+                        Two more views of the same data, on one price scale, each with the number
+                        of sales behind every median. The dashed line is the median of all sales,
+                        $455,000.
+                    </p>
+                </div>
+                <div class="side-body">
+                    <figure class="chart-block">
+                        <h3>By remaining lease</h3>
+<!-- gen:lease-page -->
+<table class="bars bars--with-n" id="lease-page" style="--mf:0.5056;--gf:0.2222">
+<caption class="sr-only">Median HDB resale price and number of sales by remaining lease, in five-year bands</caption>
+<colgroup><col class="c-label"><col class="c-track"><col class="c-value"><col class="c-n"></colgroup>
+<thead><tr><th scope="col">Lease left</th><th scope="col"><span aria-hidden="true">Median resale price</span></th><th scope="col" class="value"><span class="sr-only">Median resale price</span></th><th scope="col" class="n">Sales</th></tr></thead>
+<tbody>
+<tr style="--f:0.3278;--o:0.58"><th scope="row">40–44 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$295,000</td><td class="n">337</td></tr>
+<tr style="--f:0.3133;--o:0.75"><th scope="row">45–49 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$282,000</td><td class="n">2,938</td></tr>
+<tr style="--f:0.3944;--o:0.82"><th scope="row">50–54 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$355,000</td><td class="n">7,336</td></tr>
+<tr style="--f:0.3978;--o:0.88"><th scope="row">55–59 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$358,000</td><td class="n">13,888</td></tr>
+<tr style="--f:0.4444;--o:0.91"><th scope="row">60–64 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$400,000</td><td class="n">21,895</td></tr>
+<tr style="--f:0.4611;--o:0.91"><th scope="row">65–69 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$415,000</td><td class="n">20,505</td></tr>
+<tr style="--f:0.5889;--o:0.87"><th scope="row">70–74 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$530,000</td><td class="n">12,798</td></tr>
+<tr style="--f:0.5389;--o:0.90"><th scope="row">75–79 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$485,000</td><td class="n">19,917</td></tr>
+<tr style="--f:0.5000;--o:0.88"><th scope="row">80–84 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$450,000</td><td class="n">15,519</td></tr>
+<tr style="--f:0.6111;--o:0.82"><th scope="row">85–89 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$550,000</td><td class="n">6,643</td></tr>
+<tr style="--f:0.5783;--o:0.94"><th scope="row">90–94 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$520,450</td><td class="n">30,040</td></tr>
+<tr style="--f:0.5389;--o:0.81"><th scope="row">95–99 yrs</th><td class="track"><span class="bar"></span></td><td class="value">$485,000</td><td class="n">5,865</td></tr>
+</tbody>
+<tfoot aria-hidden="true"><tr><td></td><td class="ticks"><span class="tick" style="--t:0.0000">$0</span><span class="tick" style="--t:0.2222">$200k</span><span class="tick" style="--t:0.4444">$400k</span><span class="tick" style="--t:0.6667">$600k</span><span class="tick" style="--t:0.8889">$800k</span></td><td></td><td></td></tr></tfoot>
+</table>
+<!-- /gen:lease-page -->
+                        <figcaption class="fig-caption">
+                            The raw medians do not rise steadily with remaining lease; the model
+                            weighs lease alongside location, flat type and size rather than on its own.
+                        </figcaption>
+                    </figure>
+                    <figure class="chart-block">
+                        <h3>By flat type</h3>
+<!-- gen:type-page -->
+<table class="bars bars--with-n" id="type-page" style="--mf:0.5056;--gf:0.2222">
+<caption class="sr-only">Median HDB resale price and number of sales by flat type</caption>
+<colgroup><col class="c-label"><col class="c-track"><col class="c-value"><col class="c-n"></colgroup>
+<thead><tr><th scope="col">Flat type</th><th scope="col"><span aria-hidden="true">Median resale price</span></th><th scope="col" class="value"><span class="sr-only">Median resale price</span></th><th scope="col" class="n">Sales</th></tr></thead>
+<tbody>
+<tr style="--f:0.2111;--o:0.44"><th scope="row">1 room</th><td class="track"><span class="bar"></span></td><td class="value">$190,000</td><td class="n">61</td></tr>
+<tr style="--f:0.2811;--o:0.74"><th scope="row">2 room</th><td class="track"><span class="bar"></span></td><td class="value">$253,000</td><td class="n">2,538</td></tr>
+<tr style="--f:0.3589;--o:0.95"><th scope="row">3 room</th><td class="track"><span class="bar"></span></td><td class="value">$323,000</td><td class="n">37,076</td></tr>
+<tr style="--f:0.5022;--o:1.00"><th scope="row">4 room</th><td class="track"><span class="bar"></span></td><td class="value">$452,000</td><td class="n">66,188</td></tr>
+<tr style="--f:0.6111;--o:0.96"><th scope="row">5 room</th><td class="track"><span class="bar"></span></td><td class="value">$550,000</td><td class="n">39,728</td></tr>
+<tr style="--f:0.7333;--o:0.86"><th scope="row">Executive</th><td class="track"><span class="bar"></span></td><td class="value">$660,000</td><td class="n">12,017</td></tr>
+<tr style="--f:0.9200;--o:0.46"><th scope="row">Multi-gen</th><td class="track"><span class="bar"></span></td><td class="value">$828,000</td><td class="n">73</td></tr>
+</tbody>
+<tfoot aria-hidden="true"><tr><td></td><td class="ticks"><span class="tick" style="--t:0.0000">$0</span><span class="tick" style="--t:0.2222">$200k</span><span class="tick" style="--t:0.4444">$400k</span><span class="tick" style="--t:0.6667">$600k</span><span class="tick" style="--t:0.8889">$800k</span></td><td></td><td></td></tr></tfoot>
+</table>
+<!-- /gen:type-page -->
+                        <figcaption class="fig-caption">
+                            From $190,000 for a 1-room flat to $828,000 for a multi-generation flat.
+                            Both of those types are rare, with 61 and 73 sales.
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="side" aria-labelledby="differently-title">
+                <div class="side-head">
+                    <h2 id="differently-title">What I would do differently</h2>
+                </div>
+                <div class="side-body">
+                    <ul>
+                        <li>
+                            Replace the one-hot towns, which are a crude stand-in for location, with
+                            the distance to the CBD computed from each block’s latitude and longitude.
+                        </li>
+                        <li>
+                            Build a reusable pipeline. The notebook transforms the data step by step,
+                            so pricing a new flat means repeating each transformation by hand.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="page-end">
+            <div class="wrap">
+                <nav class="more-work" aria-labelledby="more-title">
+                    <h2 id="more-title">More projects</h2>
+                    <ul>
+                        <li><a href="monte-carlo.html">Monte Carlo methods in finance</a></li>
+                        <li><a href="aurora-calendar.html">Aurora Calendar</a></li>
+                    </ul>
+                </nav>
+                <p class="end-contact">To talk about this project, email <a href="mailto:barnabassng10@gmail.com">barnabassng10@gmail.com</a>.</p>
             </div>
-        </section>
-
-        <section class="project-detail reveal">
-            <div class="section-inner">
-                <h2>Overview</h2>
-                <p>
-                    Singapore's HDB resale market publishes rich historical transaction data,
-                    but pricing a flat still comes down to gut feel for most buyers and sellers.
-                    This project trains a gradient boosted regressor on past resale transactions
-                    to predict future resale prices, using features like flat type, floor area,
-                    remaining lease, and location.
-                </p>
-
-                <h2>What it covers</h2>
-                <ul>
-                    <li>Data cleaning and feature engineering on historical HDB resale transactions</li>
-                    <li>Gradient boosted regression model training and hyperparameter tuning</li>
-                    <li>Model evaluation against held-out transaction data</li>
-                </ul>
-
-                <h2>Tech stack</h2>
-                <ul>
-                    <li>Python</li>
-                    <li>Gradient boosted regression (scikit-learn / XGBoost-style modelling)</li>
-                    <li>SQL for data wrangling</li>
-                </ul>
-
-                <a class="back-link" href="../index.html#projects">&larr; Back to projects</a>
-            </div>
-        </section>
-
+        </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Barnabas Sng</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Barnabas Sng</p>
+            <ul class="footer-links">
+                <li><a href="mailto:barnabassng10@gmail.com">Email</a></li>
+                <li><a href="../files/Barnabas_Sng_resume.pdf">Resume (PDF)</a></li>
+                <li><a href="https://github.com/BarnabasSng">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/barnabas-sng">LinkedIn</a></li>
+            </ul>
+        </div>
     </footer>
 
     <script src="../js/main.js"></script>
+    <script src="../js/storeys.js" defer></script>
 
 </body>
 </html>

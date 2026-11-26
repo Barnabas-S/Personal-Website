@@ -3,123 +3,435 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barnabas Sng | Portfolio</title>
-    <meta name="description" content="Barnabas Sng - NUS graduate in Mathematics and Computer Science. Portfolio featuring projects in quantitative finance and machine learning.">
+    <title>Barnabas Sng, mathematics and computer science</title>
+    <meta name="description" content="Barnabas Sng, NUS graduate in mathematics and computer science. Projects in Monte Carlo option pricing, a self-hosted calendar with a local LLM and HDB resale price prediction.">
+    <meta name="theme-color" content="#13201c">
+    <meta name="color-scheme" content="dark">
 
-    <meta property="og:title" content="Barnabas Sng | Portfolio">
-    <meta property="og:description" content="NUS graduate in Mathematics and Computer Science. Portfolio featuring projects in quantitative finance and machine learning.">
+    <meta property="og:title" content="Barnabas Sng">
+    <meta property="og:description" content="NUS graduate in mathematics and computer science. Monte Carlo option pricing, a self-hosted calendar with a local LLM and HDB resale price prediction.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://barnabassng.com">
-    <meta property="og:image" content="https://barnabassng.com/images/hero_background.jpg">
+    <meta property="og:image" content="https://barnabassng.com/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Barnabas Sng: a mathematics and computer science graduate from the National University of Singapore">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header" data-home>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="wrap">
+            <a class="site-name" href="#about">Barnabas Sng</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="nav-resume"><a href="files/Barnabas_Sng_resume.pdf">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
 
-        <section id="hero">
-            <h2>Barnabas Sng</h2>
-            <p>
-                Fresh graduate of NUS, majoring in Mathematics and Computer Science
-            </p>
+        <section class="hero" id="about" aria-labelledby="hero-name">
+            <div class="wrap hero-grid">
+                <h1 class="hero-name" id="hero-name">Barnabas Sng</h1>
+
+                <div class="hero-text">
+                    <p class="lede">
+                        I’m a mathematics and computer science graduate from the National
+                        University of Singapore, drawn to problems where rigorous maths meets
+                        <span class="nobr">real-world</span> data.
+                    </p>
+                    <dl class="hero-facts">
+                        <div>
+                            <dt>Degree</dt>
+                            <dd>B.Sc. (Hons) double major, <span class="nobr">May 2026</span></dd>
+                        </div>
+                        <div>
+                            <dt>GPA</dt>
+                            <dd>4.34 out of 5</dd>
+                        </div>
+                        <div>
+                            <dt>Internship</dt>
+                            <dd>A*STAR, 2024, with its <span class="nobr">Research Internship Award</span></dd>
+                        </div>
+                    </dl>
+                    <div class="hero-contact">
+                        <a class="button" href="files/Barnabas_Sng_resume.pdf">Resume (PDF)</a>
+                        <p class="email-line">
+                            <a href="mailto:barnabassng10@gmail.com">barnabassng10@gmail.com</a>
+                            <button type="button" class="copy-button" data-copy="barnabassng10@gmail.com" hidden>Copy<span class="sr-only"> email address</span></button>
+                            <span class="sr-only" role="status"></span>
+                        </p>
+                        <ul class="hero-links">
+                            <li><a href="https://github.com/BarnabasSng">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/barnabas-sng">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section id="about" class="reveal">
-            <div class="section-inner">
-                <span class="eyebrow">Who I am</span>
-                <h2>About</h2>
-                <p>
-                    I'm a fresh NUS graduate in Mathematics and Computer Science, drawn to problems
-                    where rigorous math meets real-world data. My work spans quantitative finance,
-                    where I used Monte Carlo methods to price options, and machine learning, where
-                    I built a regression model to predict Singapore HDB resale prices.
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="wrap">
+                <h2 class="section-title" id="projects-title">Projects</h2>
+
+                <article class="work-item" aria-labelledby="p-mc">
+                    <header class="work-head">
+                        <p class="kind">My MA4198 capstone at the National University of Singapore, November 2025</p>
+                        <h3 id="p-mc"><a href="projects/monte-carlo.html">Monte Carlo methods and their applications to finance</a></h3>
+                    </header>
+                    <figure class="work-figure" id="halfwidth">
+                        <p class="chart-legend hw-legend needs-js" aria-hidden="true">
+                            <span><span class="key key--plain"></span>Plain Monte Carlo</span>
+                            <span><span class="key key--anti"></span>Antithetic variates</span>
+                        </p>
+                        <div class="hw-plot needs-js" role="img"
+                             aria-label="Log-log chart of the 95% confidence-interval half-width against the number of payoff samples, from 100 to 20,000, for plain Monte Carlo and antithetic variates pricing a one-year call with a starting price of 100 and a strike of 90. Both fall along parallel straight lines with slope minus one half, and the antithetic line sits lower for the same number of samples.">
+                            <canvas></canvas>
+                        </div>
+                        <noscript>
+                            <div class="numbers">
+                                <table>
+                                    <caption class="sr-only">Half-width of the 95% confidence interval by number of payoff samples, for a one-year call with a starting price of 100 and a strike of 90</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Payoff samples</th>
+                                            <th scope="col">Plain Monte Carlo</th>
+                                            <th scope="col">Antithetic variates</th>
+                                            <th scope="col">Antithetic &divide; plain</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><th scope="row">100</th><td>3.378</td><td>1.758</td><td>0.52</td></tr>
+                                        <tr><th scope="row">1,000</th><td>1.025</td><td>0.570</td><td>0.56</td></tr>
+                                        <tr><th scope="row">10,000</th><td>0.332</td><td>0.180</td><td>0.54</td></tr>
+                                        <tr><th scope="row">20,000</th><td>0.234</td><td>0.128</td><td>0.55</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="fig-caption">
+                                <b>Same rate, smaller constant.</b> The half-width of each estimator’s
+                                95% confidence interval by number of payoff samples, for a one-year call
+                                (<span class="m"><var>S</var><sub>0</sub> = 100</span>,
+                                <span class="m"><var>K</var> = 90</span>,
+                                <span class="m"><var>r</var> = 3%</span>,
+                                <span class="m"><var>&sigma;</var> = 20%</span>), from a fixed seed.
+                                Both fall like
+                                <span class="m">1/<span class="sqrt">&radic;<span class="radicand"><var>n</var></span></span></span>;
+                                antithetic pairs sit lower for the same budget, each pair counted as
+                                two payoff samples. With JavaScript on, this space plots them on
+                                logarithmic axes.
+                            </p>
+                        </noscript>
+                        <figcaption class="fig-caption needs-js">
+                            <b>Same rate, smaller constant.</b> The half-width of each estimator’s
+                            95% confidence interval against the number of payoff samples, both axes
+                            logarithmic, for a one-year call
+                            (<span class="m"><var>S</var><sub>0</sub> = 100</span>,
+                            <span class="m"><var>K</var> = 90</span>,
+                            <span class="m"><var>r</var> = 3%</span>,
+                            <span class="m"><var>&sigma;</var> = 20%</span>), computed in your browser from
+                            a fixed seed. Both fall like
+                            <span class="m">1/<span class="sqrt">&radic;<span class="radicand"><var>n</var></span></span></span>,
+                            the slope <span class="nobr">of <span class="m">&minus;&frac12;</span></span> marked by the triangle;
+                            antithetic pairs sit lower for the same budget, each pair counted as two
+                            payoff samples.
+                            <details class="numbers">
+                                <summary><span class="when-closed">Show the numbers</span><span class="when-open">Hide the numbers</span></summary>
+                                <table>
+                                    <caption class="sr-only">Half-width of the 95% confidence interval by number of payoff samples, for a one-year call with a starting price of 100 and a strike of 90</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Payoff samples</th>
+                                            <th scope="col">Plain Monte Carlo</th>
+                                            <th scope="col">Antithetic variates</th>
+                                            <th scope="col">Antithetic &divide; plain</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-hw="rows"></tbody>
+                                </table>
+                            </details>
+                        </figcaption>
+                    </figure>
+                    <div class="work-body">
+                        <p>
+                            A paper on pricing options by simulation, and on why variance reduction
+                            works: antithetic variates, control variates, stratified sampling and
+                            importance sampling, benchmarked against the closed-form
+                            Black&ndash;Scholes price.
+                        </p>
+                        <p class="result">
+                            <b>Result.</b> In the paper’s European-call test
+                            (<span class="m"><var>S</var><sub>0</sub> = 50</span>,
+                            <span class="m"><var>K</var> = 40</span>), antithetic pairs cut the
+                            standard error from 0.067 to 0.024 for the same number of payoff samples.
+                        </p>
+                        <p class="built">Built with Python and LaTeX</p>
+                        <ul class="work-links">
+                            <li><a href="projects/monte-carlo.html">Run the simulation</a></li>
+                            <li><a href="https://github.com/BarnabasSng/Monte-Carlo-Simulations-and-their-Applications-in-Finance/blob/master/MA4198_BarnabasSng.pdf">Read the paper (PDF)</a></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="work-item" aria-labelledby="p-aurora">
+                    <header class="work-head">
+                        <p class="kind">A self-hosted web app, built full stack with agentic development</p>
+                        <h3 id="p-aurora"><a href="projects/aurora-calendar.html">Aurora Calendar</a></h3>
+                    </header>
+                    <figure class="work-figure">
+                        <a class="figure-link" href="projects/aurora-calendar.html" tabindex="-1" aria-hidden="true">
+                            <div class="mini-aurora">
+                                    <div class="ma-top"><span class="ma-dot"></span><b>Aurora</b><span>Week view</span></div>
+                                    <div class="ma-body">
+                                        <div class="ma-side">
+                                            <p class="ma-h">Inbox</p>
+                                            <div class="ma-mail">
+                                                <b>SmileWorks Dental</b>
+                                                <span>Your appointment is confirmed for Thu, 3:00 PM</span>
+                                                <span class="ma-state">Proposed, waiting for your review</span>
+                                            </div>
+                                            <p class="ma-h">Review queue</p>
+                                            <div class="ma-proposal">
+                                                <b>Dentist appointment</b>
+                                                <span>Thursday 15:00&ndash;16:00</span>
+                                                <span class="ma-src">From SmileWorks Dental</span>
+                                                <span class="ma-actions"><span class="ma-btn ma-btn--yes">Approve</span><span class="ma-btn">Dismiss</span></span>
+                                            </div>
+                                        </div>
+                                        <div class="ma-week">
+                                            <div class="ma-days"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+                                            <div class="ma-grid">
+                                                <div class="ma-times"><span>8:00</span><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span></div>
+                                                <div class="ma-col"><span class="ma-ev ma-ev--short" style="--s: 1; --d: 0.5;"><span>Standup</span></span></div>
+                                                <div class="ma-col"><span class="ma-ev" style="--s: 6; --d: 1;"><span>Project sync</span></span></div>
+                                                <div class="ma-col"></div>
+                                                <div class="ma-col"><span class="ma-ev ma-ev--email" style="--s: 7; --d: 1;"><span>Dentist appointment</span></span></div>
+                                                <div class="ma-col"><span class="ma-ev" style="--s: 4; --d: 1;"><span>Lunch w/ Ama</span></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </a>
+                        <figcaption class="fig-caption">
+                            The simulated demo on the project page, in brief: an email from a dental
+                            clinic becomes a proposed Thursday appointment, outlined until it is
+                            approved in the review queue.
+                        </figcaption>
+                    </figure>
+                    <div class="work-body">
+                        <p>
+                            A privacy-first calendar aiming at Google Calendar feature parity with
+                            zero Google integration. It reads email over read-only IMAP and a local
+                            LLM turns messages into proposed events; it also syncs over CalDAV and
+                            installs as a PWA with push reminders.
+                        </p>
+                        <p class="result">
+                            <b>Invariant.</b> No event found in an email reaches the calendar until
+                            you approve it in the review queue.
+                        </p>
+                        <p class="built">Built with React, TypeScript, NestJS and PostgreSQL with Prisma, deployed with Docker Compose on a self-hosted VPS</p>
+                        <ul class="work-links">
+                            <li><a href="projects/aurora-calendar.html">Try the demo</a></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="work-item" aria-labelledby="p-hdb">
+                    <header class="work-head">
+                        <p class="kind">My first machine-learning project, from 2023</p>
+                        <h3 id="p-hdb"><a href="projects/hdb-resale-predictor.html">Singapore HDB resale price predictor</a></h3>
+                    </header>
+                    <figure class="work-figure storeys" id="storeys">
+                        <div class="storeys-plot needs-js" role="img"
+                             aria-label="Line chart of the median HDB resale price against storey, one line for each flat type. Every line rises with the storey: on storeys 1 to 3 prices range from $240,000 for 2-room flats to $640,000 for executive flats, and on storeys 46 to 48 they reach $1,030,000 for 4-room and $1,210,000 for 5-room flats."></div>
+                        <p class="storeys-readout needs-js" aria-hidden="true"></p>
+                        <figcaption class="fig-caption">
+                            <b>Higher floors, higher prices, for every flat type.</b> Median resale price
+                            for each storey band and flat type across the dataset’s 157,681 sales, from
+                            $240,000 for a 2-room flat on storeys 1 to 3 to $1,210,000 for a 5-room flat on
+                            storeys 46 to 48. Bands with fewer than 10 sales of a type are left out.
+                            <details class="numbers">
+                                <summary><span class="when-closed">Show the numbers</span><span class="when-open">Hide the numbers</span></summary>
+                                <div class="scroll">
+<!-- gen:storeys -->
+<table data-storeys>
+<caption class="sr-only">Median HDB resale price by storey band and flat type, January 2017 to July 2023. A dash marks a band with fewer than 10 sales of that type.</caption>
+<thead><tr><th scope="col">Storeys</th><th scope="col">2-room</th><th scope="col">3-room</th><th scope="col">4-room</th><th scope="col">5-room</th><th scope="col">Executive</th></tr></thead>
+<tbody>
+<tr><th scope="row">1&ndash;3</th><td data-n="413">$240,000</td><td data-n="7490">$300,000</td><td data-n="11122">$410,000</td><td data-n="6036">$500,000</td><td data-n="2739">$640,000</td></tr>
+<tr><th scope="row">4&ndash;6</th><td data-n="549">$241,000</td><td data-n="9547">$315,000</td><td data-n="14667">$433,000</td><td data-n="8228">$525,000</td><td data-n="3268">$659,499</td></tr>
+<tr><th scope="row">7&ndash;9</th><td data-n="571">$250,000</td><td data-n="8382">$323,000</td><td data-n="13775">$450,000</td><td data-n="7920">$540,000</td><td data-n="2416">$668,000</td></tr>
+<tr><th scope="row">10&ndash;12</th><td data-n="459">$258,000</td><td data-n="6982">$330,000</td><td data-n="12344">$457,000</td><td data-n="7233">$550,000</td><td data-n="2355">$680,000</td></tr>
+<tr><th scope="row">13&ndash;15</th><td data-n="270">$262,000</td><td data-n="2354">$360,000</td><td data-n="6783">$487,888</td><td data-n="4803">$564,000</td><td data-n="848">$650,000</td></tr>
+<tr><th scope="row">16&ndash;18</th><td data-n="140">$273,000</td><td data-n="1045">$398,000</td><td data-n="3203">$518,000</td><td data-n="2437">$610,000</td><td data-n="300">$675,000</td></tr>
+<tr><th scope="row">19&ndash;21</th><td data-n="75">$280,000</td><td data-n="458">$435,000</td><td data-n="1276">$610,000</td><td data-n="1135">$690,000</td><td data-n="63">$800,000</td></tr>
+<tr><th scope="row">22&ndash;24</th><td data-n="37">$310,000</td><td data-n="270">$475,000</td><td data-n="987">$642,000</td><td data-n="871">$715,000</td><td data-n="23">$996,000</td></tr>
+<tr><th scope="row">25&ndash;27</th><td data-n="16">$304,500</td><td data-n="190">$548,000</td><td data-n="670">$735,000</td><td data-n="434">$830,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">28&ndash;30</th><td>&ndash;</td><td data-n="114">$588,000</td><td data-n="462">$800,000</td><td data-n="259">$910,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">31&ndash;33</th><td>&ndash;</td><td data-n="81">$620,000</td><td data-n="260">$830,000</td><td data-n="104">$1,012,500</td><td>&ndash;</td></tr>
+<tr><th scope="row">34&ndash;36</th><td>&ndash;</td><td data-n="62">$608,500</td><td data-n="259">$850,000</td><td data-n="97">$1,053,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">37&ndash;39</th><td>&ndash;</td><td data-n="70">$612,500</td><td data-n="206">$860,000</td><td data-n="94">$1,039,000</td><td>&ndash;</td></tr>
+<tr><th scope="row">40&ndash;42</th><td>&ndash;</td><td data-n="24">$659,000</td><td data-n="103">$883,000</td><td data-n="55">$1,138,888</td><td>&ndash;</td></tr>
+<tr><th scope="row">43&ndash;45</th><td>&ndash;</td><td>&ndash;</td><td data-n="39">$985,000</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><th scope="row">46&ndash;48</th><td>&ndash;</td><td>&ndash;</td><td data-n="23">$1,030,000</td><td data-n="11">$1,210,000</td><td>&ndash;</td></tr>
+</tbody>
+</table>
+<!-- /gen:storeys -->
+                                </div>
+                            </details>
+                        </figcaption>
+                    </figure>
+                    <div class="work-body">
+                        <p>
+                            An XGBoost model that predicts a flat’s resale price from its town,
+                            flat type, flat model, storey, floor area, remaining lease and its
+                            block’s amenities, built on a dataset of 157,681 transactions from
+                            January 2017 to July 2023.
+                        </p>
+                        <p class="result">
+                            <b>Result.</b> A test RMSE of about $48,080 against a median price of
+                            $455,000; remaining lease, floor area and storey range were the
+                            features the trees split on most often.
+                        </p>
+                        <p class="built">Built with Python, pandas, XGBoost, scikit-learn and Jupyter</p>
+                        <ul class="work-links">
+                            <li><a href="projects/hdb-resale-predictor.html">Read the write-up</a></li>
+                            <li><a href="https://github.com/BarnabasSng/Singapore-HDB-Resale-Prices">Notebook on GitHub</a></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <div class="also">
+                    <p>
+                        <b>Also.</b> SoCCer Manager, a team project for NUS CS2103T: a Java desktop
+                        app, with both a command line and a GUI, for managing players, staff and
+                        events across teams, with filtering, sorting and conditional queries over a
+                        validated data model. See the
+                        <a href="https://github.com/AY2526S2-CS2103-F08-2/tp">team repository</a> and the
+                        <a href="https://ay2526s2-cs2103-f08-2.github.io/tp/">user guide</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience" aria-labelledby="experience-title">
+            <div class="wrap">
+                <h2 class="section-title" id="experience-title">Experience and education</h2>
+
+                <ol class="cv">
+                    <li class="cv-entry">
+                        <div class="cv-key">
+                            <h3>Research intern</h3>
+                            <p class="cv-where">A*STAR</p>
+                            <p class="cv-when"><time datetime="2024-05">May</time> to <time datetime="2024-08">Aug 2024</time></p>
+                            <p class="cv-mark">A*STAR Research Internship Award</p>
+                        </div>
+                        <div class="cv-detail">
+                            <ul class="cv-points">
+                                <li>Built a discrete-event simulator of EV battery-swapping stations in Singapore, and used genetic algorithms to allocate their resources.</li>
+                                <li>Researched deep probabilistic models for deriving a probability distribution from a set of demand forecasts.</li>
+                                <li>Used parallel processing to cut an industry project’s application start-up time by 70%.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="cv-entry">
+                        <div class="cv-key">
+                            <h3>Communications peer tutor</h3>
+                            <p class="cv-where">National University of Singapore</p>
+                            <p class="cv-when"><time datetime="2023-08">Aug 2023</time> to <time datetime="2024-12">Dec 2024</time></p>
+                        </div>
+                        <div class="cv-detail">
+                            <ul class="cv-points">
+                                <li>Coached undergraduates on technical and academic presentations.</li>
+                                <li>Ran sessions on interview and professional communication for graduate students.</li>
+                                <li>Designed and delivered workshops on workplace communication.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="cv-entry">
+                        <div class="cv-key">
+                            <h3>B.Sc. (Hons), Mathematics and Computer Science</h3>
+                            <p class="cv-where">National University of Singapore</p>
+                            <p class="cv-when">Graduated <time datetime="2026-05">May 2026</time></p>
+                            <p class="cv-mark">GPA 4.34 out of 5</p>
+                        </div>
+                        <div class="cv-detail">
+                            <p>
+                                A double major. Courses include Design and Analysis of Algorithms,
+                                Data Structures and Algorithms, Foundations of Machine Learning,
+                                Probability, Linear and Non-Linear Optimisation, Stochastic Processes
+                                and Regression Analysis.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="cv-entry cv-skills">
+                    <div class="cv-key">
+                        <h3>Skills</h3>
+                    </div>
+                    <dl class="skills cv-detail">
+                        <dt>Languages</dt>
+                        <dd>Python, Java, C, SQL</dd>
+                        <dt>Libraries</dt>
+                        <dd>PyTorch, scikit-learn</dd>
+                        <dt>Areas</dt>
+                        <dd>Mathematics, machine learning, AI, agentic development</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <div class="wrap">
+                <h2 class="section-title" id="contact-title">Contact</h2>
+                <p class="contact-email">
+                    <a href="mailto:barnabassng10@gmail.com">barnabassng10@gmail.com</a>
+                    <button type="button" class="copy-button" data-copy="barnabassng10@gmail.com" hidden>Copy<span class="sr-only"> email address</span></button>
+                    <span class="sr-only" role="status"></span>
                 </p>
-                <div class="skills">
-                    <span>Python</span>
-                    <span>Mathematics</span>
-                    <span>Machine Learning</span>
-                    <span>Java</span>
-                    <span>AI</span>
-                    <span>Agentic Development</span>
-                    <span>SQL</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="reveal">
-            <div class="section-inner">
-                <span class="eyebrow">What I've built</span>
-                <h2>Projects</h2>
-
-                <article>
-                    <span class="tag">Quant Finance</span>
-                    <h3>Monte Carlo Simulations and their Applications in Finance</h3>
-                    <p>My capstone project was about using Monte Carlo simulations to price options.
-                        The paper mainly focuses on different variance reduction techniques, placing emphasis
-                        on mathematical proofs.
-                    </p>
-                    <a class="project-link" href="projects/monte-carlo.html">Learn more &amp; run the live simulation &rarr;</a>
-                </article>
-
-                <article>
-                    <span class="tag">Full-Stack</span>
-                    <span class="tag">Agentic Development</span>
-                    <h3>Aurora Calendar</h3>
-                    <p>A self-hosted, privacy-first calendar built to match Google Calendar feature for feature,
-                        with full data ownership. It turns incoming emails into proposed events via a local LLM,
-                        syncs over CalDAV, and ships as an installable PWA with web push reminders.
-                    </p>
-                    <a class="project-link" href="projects/aurora-calendar.html">Learn more &amp; try the demo &rarr;</a>
-                </article>
-
-                <article>
-                    <span class="tag">Machine Learning</span>
-                    <h3>Singapore HDB resale price predictor</h3>
-                    <p>This project uses machine learning, specifically the gradient boosted regressor
-                        model, to predict future resale prices of Singapore HDB flats.
-                    </p>
-                    <a class="project-link" href="projects/hdb-resale-predictor.html">Learn more &rarr;</a>
-                </article>
-            </div>
-        </section>
-
-        <section id="contact" class="reveal">
-            <div class="section-inner">
-                <span class="eyebrow">Get in touch</span>
-                <h2>Contact</h2>
-                <div class="contact-links">
-                    <a href="mailto:barnabassng10@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-                    <a href="https://github.com/BarnabasSng"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.83-2.34 4.68-4.57 4.92.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Github</a>
-                    <a href="https://www.linkedin.com/in/barnabas-sng"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.02 2 2 0 0 1 4 .02ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-3.96 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48Z"/></svg>LinkedIn</a>
-                    <a href="files/Barnabas_Sng_resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>Resume</a>
-                </div>
+                <p class="contact-lead">My resume has the full details.</p>
+                <ul class="contact-links">
+                    <li><a href="files/Barnabas_Sng_resume.pdf">Resume (PDF)</a></li>
+                    <li><a href="https://github.com/BarnabasSng">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/barnabas-sng">LinkedIn</a></li>
+                </ul>
             </div>
         </section>
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Barnabas Sng</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Barnabas Sng</p>
+            <ul class="footer-links">
+                <li><a href="mailto:barnabassng10@gmail.com">Email</a></li>
+                <li><a href="files/Barnabas_Sng_resume.pdf">Resume (PDF)</a></li>
+                <li><a href="https://github.com/BarnabasSng">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/barnabas-sng">LinkedIn</a></li>
+            </ul>
+        </div>
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="js/home.js" defer></script>
+    <script src="js/storeys.js" defer></script>
 
 </body>
 </html>

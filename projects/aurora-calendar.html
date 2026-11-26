@@ -3,67 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurora Calendar | Barnabas Sng</title>
-    <meta name="description" content="A self-hosted, privacy-first calendar with Google Calendar feature parity, email-to-event proposals via a local LLM, and CalDAV sync.">
+    <title>Aurora Calendar, Barnabas Sng</title>
+    <meta name="description" content="Aurora Calendar: a self-hosted, privacy-first calendar with email-to-event proposals from a local LLM, a review queue, CalDAV sync and an installable PWA. Includes a simulated in-page demo.">
+    <meta name="theme-color" content="#13201c">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:title" content="Aurora Calendar, Barnabas Sng">
+    <meta property="og:description" content="A self-hosted, privacy-first calendar with email-to-event proposals from a local LLM, a review queue, CalDAV sync and an installable PWA. Includes a simulated in-page demo.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://barnabassng.com/projects/aurora-calendar.html">
+    <meta property="og:image" content="https://barnabassng.com/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Barnabas Sng: a mathematics and computer science graduate from the National University of Singapore">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/aurora-demo.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html#about">About</a></li>
-                <li><a href="../index.html#projects">Projects</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="wrap">
+            <a class="site-name" href="../index.html">Barnabas Sng</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                    <li class="nav-resume"><a href="../files/Barnabas_Sng_resume.pdf">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
+        <div class="wrap">
 
-        <section class="project-hero">
-            <div class="section-inner">
-                <span class="tag">Full-Stack</span>
+            <header class="project-head">
+                <p class="crumb"><span class="crumb-home"><a href="../index.html">Barnabas Sng</a><span class="crumb-sep" aria-hidden="true">/</span></span><a href="../index.html#projects">Projects</a></p>
                 <h1>Aurora Calendar</h1>
-                <p class="tagline">
-                    A self-hosted, privacy-first calendar built for full data ownership and
-                    Google Calendar feature parity, with zero Google integration.
+                <p class="lede">
+                    A self-hosted, privacy-first calendar aiming at Google Calendar feature
+                    parity with zero Google integration. It runs on a server you host, and a
+                    local LLM turns email into proposed events.
                 </p>
-            </div>
-        </section>
+                <dl class="facts">
+                    <div>
+                        <dt>Type</dt>
+                        <dd>A self-hosted web app, built full stack with agentic development</dd>
+                    </div>
+                    <div>
+                        <dt>Stack</dt>
+                        <dd>React and TypeScript, NestJS, PostgreSQL, Docker Compose</dd>
+                    </div>
+                    <div>
+                        <dt>AI</dt>
+                        <dd>A local LLM through LM Studio or Ollama; no third-party AI API</dd>
+                    </div>
+                    <div>
+                        <dt>Source code</dt>
+                        <dd>Not public; the demo below simulates one part of it</dd>
+                    </div>
+                </dl>
+            </header>
 
-        <section class="project-detail reveal">
-            <div class="section-inner">
-                <h2>Overview</h2>
-                <p>
-                    Aurora Calendar is a self-hosted calendar that runs entirely on hardware
-                    you control. It aims to match Google Calendar feature for feature and go
-                    beyond it, while keeping every piece of data - events, reminders, and even
-                    email parsing - on your own server.
-                </p>
-
-                <h2>Try a live slice of it</h2>
-                <p>
-                    This is a small, self-contained piece of Aurora running right here in the page.
-                    Click an email in the inbox to scan it (the real app uses a local LLM; here the
-                    result is simulated), approve or dismiss the proposal, and drag events around
-                    the week. Nothing leaves your browser.
-                </p>
+            <section class="project-stage" aria-labelledby="demo-title">
+                <div class="stage-intro">
+                    <h2 id="demo-title">Try a slice of it</h2>
+                    <p>
+                        A simulated slice of Aurora’s email-to-event flow, built for this page.
+                        Click an email to scan it, approve or dismiss the proposal, then drag
+                        events around the week. In the real app, invites are parsed by rules and
+                        other email by a local LLM; here the result is scripted, and nothing
+                        leaves your browser.
+                    </p>
+                </div>
 
                 <div class="aurora-demo" id="aurora-demo">
                     <div class="aurora-topbar">
                         <span class="aurora-logo" aria-hidden="true"></span>
                         <strong>Aurora</strong>
                         <span class="aurora-week">Week view</span>
-                        <button type="button" class="aurora-reset">Reset demo</button>
+                        <button type="button" class="aurora-reset needs-js">Reset demo</button>
                     </div>
 
                     <div class="aurora-body">
@@ -121,30 +151,30 @@
                                     <span>17:00</span>
                                 </div>
                                 <div class="aurora-col" data-day="0">
-                                    <div class="aurora-event" tabindex="0" style="--s: 1; --d: 0.5;">
+                                    <div class="aurora-event" tabindex="0" role="button" aria-roledescription="draggable event" style="--s: 1; --d: 0.5;">
                                         <span class="aurora-ev-title">Standup</span>
-                                        <span class="aurora-ev-time">9:00 - 9:30</span>
+                                        <span class="aurora-ev-time">9:00&ndash;9:30</span>
                                     </div>
                                 </div>
                                 <div class="aurora-col" data-day="1">
-                                    <div class="aurora-event" tabindex="0" style="--s: 6; --d: 1;">
+                                    <div class="aurora-event" tabindex="0" role="button" aria-roledescription="draggable event" style="--s: 6; --d: 1;">
                                         <span class="aurora-ev-title">Project sync</span>
-                                        <span class="aurora-ev-time">14:00 - 15:00</span>
+                                        <span class="aurora-ev-time">14:00&ndash;15:00</span>
                                     </div>
                                 </div>
                                 <div class="aurora-col" data-day="2"></div>
                                 <div class="aurora-col" data-day="3"></div>
                                 <div class="aurora-col" data-day="4">
-                                    <div class="aurora-event" tabindex="0" style="--s: 4; --d: 1;">
+                                    <div class="aurora-event" tabindex="0" role="button" aria-roledescription="draggable event" style="--s: 4; --d: 1;">
                                         <span class="aurora-ev-title">Lunch w/ Ama</span>
-                                        <span class="aurora-ev-time">12:00 - 13:00</span>
+                                        <span class="aurora-ev-time">12:00&ndash;13:00</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <p class="aurora-status" role="status">Tip: drag an event to another slot, or select it and use the arrow keys.</p>
+                    <p class="aurora-status needs-js" role="status">Tip: drag an event to another slot, or select it and use the arrow keys.</p>
                 </div>
 
                 <noscript>
@@ -153,46 +183,88 @@
                         the calendar above is a static preview.
                     </p>
                 </noscript>
+            </section>
 
-                <h2>Email to event, with your approval</h2>
-                <p>
-                    Aurora reads your mailbox over read-only IMAP and hands incoming emails to
-                    a local LLM running on your own machine. Extracted events are never added
-                    automatically - each one lands in a review queue as a proposal you approve,
-                    edit, or dismiss. No email content is ever sent to a third-party AI API.
-                </p>
+            <section class="side" aria-labelledby="approval-title">
+                <div class="side-head">
+                    <h2 id="approval-title">Email to event, with your approval</h2>
+                </div>
+                <div class="side-body">
+                    <p>
+                        Aurora reads your mailbox over read-only IMAP. Calendar invites (.ics) are
+                        parsed with rules first, and other email is handed to a local LLM running
+                        on your own machine, through LM Studio or Ollama. Extracted events are
+                        never added automatically: each one lands in a review queue as a proposal
+                        you approve, edit or dismiss. No email content is ever sent to a
+                        third-party AI API.
+                    </p>
+                    <p>
+                        The demo above is a scripted version of this flow, with approve and
+                        dismiss only.
+                    </p>
+                </div>
+            </section>
 
-                <h2>Key features</h2>
-                <ul>
-                    <li>Day, Week, Month, Agenda, and Year views with drag-to-move and resize</li>
-                    <li>Recurring events (RRULE) with client-side occurrence expansion</li>
-                    <li>Email inbox scanning that turns invites and free text into proposed events</li>
-                    <li>CalDAV server for two-way sync with any standard calendar client</li>
-                    <li>Installable PWA with web push reminders and a daily agenda digest</li>
-                    <li>Shared calendars via signed, token-based read-only feeds</li>
-                    <li>Natural-language quick-add ("lunch w/ Ama fri 12")</li>
-                    <li>.ics import/export, including idempotent Google Takeout import</li>
-                </ul>
+            <section class="side" aria-labelledby="features-title">
+                <div class="side-head">
+                    <h2 id="features-title">Features</h2>
+                </div>
+                <div class="side-body">
+                    <ul>
+                        <li>Day, week, month, agenda and year views, with drag to move and resize</li>
+                        <li>Recurring events (RRULE), with occurrences expanded on the client</li>
+                        <li>Natural-language quick add, such as &ldquo;lunch w/ Ama fri 12&rdquo;</li>
+                        <li>Inbox scanning that turns invites and free text into proposed events</li>
+                        <li>Two-way sync with any standard calendar client over CalDAV</li>
+                        <li>An installable PWA with web push reminders and a daily agenda digest</li>
+                        <li>Shared calendars through signed, read-only feeds</li>
+                        <li>.ics import and export, including an idempotent Google Takeout import</li>
+                    </ul>
+                </div>
+            </section>
 
-                <h2>Tech stack</h2>
-                <ul>
-                    <li>Frontend: React, TypeScript, Vite, Tailwind CSS</li>
-                    <li>Backend: Node.js, NestJS, TypeScript</li>
-                    <li>Database: PostgreSQL, Prisma ORM</li>
-                    <li>Sync: standards-based CalDAV server built on top of the same database</li>
-                    <li>Email parsing: local LLM via LM Studio / Ollama, with rules-based .ics parsing first</li>
-                    <li>Notifications: Web Push (VAPID) via a service worker</li>
-                    <li>Deployment: Docker Compose on a self-hosted VPS</li>
-                </ul>
+            <section class="side" aria-labelledby="built-title">
+                <div class="side-head">
+                    <h2 id="built-title">How it is built</h2>
+                </div>
+                <div class="side-body">
+                    <dl class="spec">
+                        <dt>Front end</dt><dd>React, TypeScript, Vite and Tailwind CSS</dd>
+                        <dt>Back end</dt><dd>Node.js and NestJS, in TypeScript</dd>
+                        <dt>Database</dt><dd>PostgreSQL with the Prisma ORM</dd>
+                        <dt>Sync</dt><dd>A standards-based CalDAV server, built on the same database</dd>
+                        <dt>Email</dt><dd>Read-only IMAP; rules-based .ics parsing, then a local LLM through LM Studio or Ollama</dd>
+                        <dt>Notifications</dt><dd>Web Push (VAPID) through a service worker</dd>
+                        <dt>Deployment</dt><dd>Docker Compose on a self-hosted VPS</dd>
+                    </dl>
+                </div>
+            </section>
+        </div>
 
-                <a class="back-link" href="../index.html#projects">&larr; Back to projects</a>
+        <div class="page-end">
+            <div class="wrap">
+                <nav class="more-work" aria-labelledby="more-title">
+                    <h2 id="more-title">More projects</h2>
+                    <ul>
+                        <li><a href="monte-carlo.html">Monte Carlo methods in finance</a></li>
+                        <li><a href="hdb-resale-predictor.html">Singapore HDB resale price predictor</a></li>
+                    </ul>
+                </nav>
+                <p class="end-contact">To talk about this project, email <a href="mailto:barnabassng10@gmail.com">barnabassng10@gmail.com</a>.</p>
             </div>
-        </section>
-
+        </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Barnabas Sng</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Barnabas Sng</p>
+            <ul class="footer-links">
+                <li><a href="mailto:barnabassng10@gmail.com">Email</a></li>
+                <li><a href="../files/Barnabas_Sng_resume.pdf">Resume (PDF)</a></li>
+                <li><a href="https://github.com/BarnabasSng">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/barnabas-sng">LinkedIn</a></li>
+            </ul>
+        </div>
     </footer>
 
     <script src="../js/main.js"></script>

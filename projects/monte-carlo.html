@@ -3,117 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monte Carlo Simulations in Finance | Barnabas Sng</title>
-    <meta name="description" content="Capstone project on Monte Carlo simulations for option pricing, focused on variance reduction techniques.">
+    <title>Monte Carlo methods and their applications to finance, Barnabas Sng</title>
+    <meta name="description" content="Barnabas Sng’s MA4198 capstone paper on pricing options by Monte Carlo simulation and four variance-reduction techniques, with a live comparison of plain and antithetic sampling in the browser.">
+    <meta name="theme-color" content="#13201c">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:title" content="Monte Carlo methods and their applications to finance, Barnabas Sng">
+    <meta property="og:description" content="Barnabas Sng’s MA4198 capstone paper on pricing options by Monte Carlo simulation and four variance-reduction techniques, with a live comparison of plain and antithetic sampling in the browser.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://barnabassng.com/projects/monte-carlo.html">
+    <meta property="og:image" content="https://barnabassng.com/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Barnabas Sng: a mathematics and computer science graduate from the National University of Singapore">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/monte-carlo-demo.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html#about">About</a></li>
-                <li><a href="../index.html#projects">Projects</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="wrap">
+            <a class="site-name" href="../index.html">Barnabas Sng</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                    <li class="nav-resume"><a href="../files/Barnabas_Sng_resume.pdf">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
+        <div class="wrap">
 
-        <section class="project-hero">
-            <div class="section-inner">
-                <span class="tag">Quant Finance</span>
-                <h1>Monte Carlo Simulations and their Applications in Finance</h1>
-                <p class="tagline">
-                    An undergraduate capstone paper on pricing options with Monte Carlo methods,
-                    with an emphasis on the mathematics behind variance reduction.
+            <header class="project-head">
+                <p class="crumb"><span class="crumb-home"><a href="../index.html">Barnabas Sng</a><span class="crumb-sep" aria-hidden="true">/</span></span><a href="../index.html#projects">Projects</a></p>
+                <h1>Monte Carlo methods and their applications to finance</h1>
+                <p class="lede">
+                    My capstone paper on pricing options by simulation, and on why variance
+                    reduction works, with Black&ndash;Scholes as the benchmark.
                 </p>
-            </div>
-        </section>
+                <dl class="facts">
+                    <div>
+                        <dt>Type</dt>
+                        <dd>MA4198 capstone paper, National University of Singapore, November 2025</dd>
+                    </div>
+                    <div>
+                        <dt>Methods</dt>
+                        <dd>Antithetic variates, control variates, stratified sampling, importance sampling</dd>
+                    </div>
+                    <div>
+                        <dt>Tools</dt>
+                        <dd>Python for the experiments, LaTeX for the paper</dd>
+                    </div>
+                    <div>
+                        <dt>Paper</dt>
+                        <dd><a href="https://github.com/BarnabasSng/Monte-Carlo-Simulations-and-their-Applications-in-Finance/blob/master/MA4198_BarnabasSng.pdf">Read the PDF on GitHub</a></dd>
+                    </div>
+                </dl>
+            </header>
 
-        <section class="project-detail reveal">
-            <div class="section-inner">
-                <h2>Overview</h2>
-                <p>
-                    This capstone project explores how Monte Carlo simulation can be used to price
-                    financial options, and why naive simulation is often too slow to be practical.
-                    The paper builds up the theory from first principles and proves why several
-                    variance reduction techniques converge faster than plain Monte Carlo.
-                </p>
-
-                <h2>See it run, live</h2>
-                <p>
-                    This is the core experiment from the paper, re-implemented in your browser:
-                    pricing a European call (S<sub>0</sub> = 100, K = 90, r = 3%, T = 1 year)
-                    by simulation. Drag the volatility slider or re-run with fresh random numbers
-                    and watch the antithetic estimator lock onto the exact Black-Scholes price
-                    with far fewer samples than plain Monte Carlo.
-                </p>
+            <section class="project-stage" aria-labelledby="demo-title">
+                <div class="stage-intro">
+                    <h2 id="demo-title">Plain versus antithetic, live</h2>
+                    <p>
+                        This <span class="nobr">re-runs</span> the paper’s <span class="nobr">European-call</span> comparison with new
+                        parameters: <span class="m"><var>S</var><sub>0</sub> = 100</span>,
+                        <span class="m"><var>K</var> = 90</span>,
+                        <span class="m"><var>r</var> = 3%</span> and
+                        <span class="nobr"><span class="m"><var>T</var> = 1</span> year</span>. For the same budget,
+                        antithetic variates give a narrower 95% confidence interval.
+                    </p>
+                </div>
 
                 <noscript>
                     <p class="mc-noscript">
-                        The live simulation needs JavaScript.
-                        The paper linked below contains the full results and proofs.
+                        The live simulation needs JavaScript. The paper, linked above, works
+                        through its own examples and proofs.
                     </p>
                 </noscript>
 
-                <div class="mc-demo" id="mc-demo">
+                <div class="mc-demo needs-js" id="mc-demo">
                     <div class="mc-controls">
-                        <label for="mc-sigma">Volatility &sigma;
+                        <label for="mc-sigma">Volatility <var>&sigma;</var>
                             <output id="mc-sigma-out" for="mc-sigma">20%</output>
                         </label>
-                        <input type="range" id="mc-sigma" min="10" max="50" value="20" step="1">
-                        <button type="button" id="mc-rerun">Re-run simulation</button>
+                        <input type="range" id="mc-sigma" min="10" max="50" value="20" step="1" aria-valuetext="20%">
+                        <p class="mc-hint" id="mc-hint">Hover or focus a chart and use the arrow keys to read its values.</p>
+                        <button type="button" id="mc-rerun">Re-run<span class="mc-rerun-long"> simulation</span></button>
                     </div>
 
                     <figure class="mc-chart">
                         <figcaption>
                             <strong>Simulated price paths</strong>
-                            <span class="mc-sub">60 geometric Brownian motion paths over one year. Hover or focus and use arrow keys to inspect.</span>
+                            <span class="mc-sub">60 geometric Brownian motion paths over one year</span>
                         </figcaption>
                         <div class="mc-legend">
-                            <span><span class="mc-key mc-key--violet"></span>Ends in the money</span>
-                            <span><span class="mc-key mc-key--gray"></span>Expires worthless</span>
-                            <span><span class="mc-key mc-key--dash"></span>Strike</span>
+                            <span><span class="mc-key mc-key--itm"></span>Pays out</span>
+                            <span><span class="mc-key mc-key--otm"></span>Expires worthless</span>
+                            <span><span class="mc-key mc-key--exact"></span>Strike</span>
                         </div>
-                        <div class="mc-canvas-wrap" id="mc-paths-wrap" tabindex="0" role="img"
-                             aria-label="Line chart of 60 simulated stock price paths over one year, with the strike price marked at 90.">
+                        <div class="mc-canvas-wrap" id="mc-paths-wrap" tabindex="0" role="img" aria-describedby="mc-hint"
+                             aria-label="Line chart of 60 simulated stock price paths over one year, with the strike price marked at 90. Paths that end above the strike, where the call pays out, are drawn in pale green.">
                             <canvas id="mc-paths"></canvas>
                             <div class="mc-crosshair"></div>
                             <div class="mc-tip"></div>
                         </div>
+                        <p class="sr-only" aria-live="polite" id="mc-paths-live"></p>
                     </figure>
 
                     <figure class="mc-chart">
                         <figcaption>
-                            <strong>Convergence to the Black-Scholes price</strong>
-                            <span class="mc-sub">Running price estimate by number of payoff samples (log scale), for the same total budget.</span>
+                            <strong>Convergence to the Black&ndash;Scholes price</strong>
+                            <span class="mc-sub">Running price estimate by number of payoff samples (log scale), for the same total budget</span>
                         </figcaption>
                         <div class="mc-legend">
-                            <span><span class="mc-key mc-key--violet"></span>Plain Monte Carlo</span>
-                            <span><span class="mc-key mc-key--teal"></span>Antithetic variates</span>
-                            <span><span class="mc-key mc-key--dash"></span>Black-Scholes exact</span>
+                            <span><span class="mc-key mc-key--plain"></span>Plain Monte Carlo</span>
+                            <span><span class="mc-key mc-key--anti"></span>Antithetic variates</span>
+                            <span><span class="mc-key mc-key--exact"></span>Black&ndash;Scholes exact</span>
                         </div>
-                        <div class="mc-canvas-wrap" id="mc-conv-wrap" tabindex="0" role="img"
-                             aria-label="Line chart of the running Monte Carlo price estimate against the number of samples, comparing plain Monte Carlo with antithetic variates. Both converge to the exact Black-Scholes price; the antithetic estimate settles sooner.">
+                        <div class="mc-canvas-wrap" id="mc-conv-wrap" tabindex="0" role="img" aria-describedby="mc-hint"
+                             aria-label="Line chart of the running Monte Carlo price estimate against the number of samples, comparing plain Monte Carlo with antithetic variates, with the exact Black–Scholes price as a dashed line. Both estimates converge towards it as samples accumulate.">
                             <canvas id="mc-conv"></canvas>
                             <div class="mc-crosshair"></div>
                             <div class="mc-tip"></div>
                         </div>
+                        <p class="sr-only" aria-live="polite" id="mc-conv-live"></p>
                     </figure>
 
                     <div class="mc-stats">
                         <div class="mc-stat">
-                            <span class="mc-stat-label">Black-Scholes exact</span>
+                            <span class="mc-stat-label">Black&ndash;Scholes exact</span>
                             <span class="mc-stat-value" id="mc-stat-bs">-</span>
                             <span class="mc-stat-note">closed form</span>
                         </div>
@@ -134,82 +166,154 @@
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <h2>Key results from the paper</h2>
-                <p>
-                    The paper's emphasis is on proving <em>why</em> these techniques work,
-                    not just showing that they do. Three of the central results:
-                </p>
-
-                <div class="mc-theorems">
-                    <article class="mc-theorem">
-                        <span class="tag">The problem</span>
-                        <h3>Monte Carlo error shrinks like 1/&radic;n</h3>
-                        <div class="mc-formula">
-                            &radic;n&thinsp;(<var>Y&#772;</var><sub>n</sub> &minus; &mu;) &rArr; N(0, &sigma;&sup2;)
-                        </div>
-                        <p>
-                            By the central limit theorem, the estimator's 95% confidence interval
-                            has half-width 1.96&thinsp;&sigma;/&radic;n. One extra digit of accuracy
-                            costs 100&times; the samples, so the practical way forward is to
-                            shrink &sigma; itself. That is what variance reduction does.
-                        </p>
-                    </article>
-
-                    <article class="mc-theorem">
-                        <span class="tag">Antithetic variates</span>
-                        <h3>Mirrored samples never hurt, and usually help</h3>
-                        <div class="mc-formula">
-                            Var(<var>Y&#772;</var><sub>AV</sub>) = (&sigma;&sup2;/2)(1 + &rho;),&emsp;&rho; = Corr(<var>f</var>(<var>Z</var>), <var>f</var>(&minus;<var>Z</var>))
-                        </div>
-                        <p>
-                            Each draw <var>Z</var> is paired with its mirror image &minus;<var>Z</var> and the two
-                            payoffs are averaged. The paper proves that when the payoff is a monotone
-                            function of <var>Z</var>, the correlation &rho; is at most zero, so an antithetic
-                            pair is guaranteed to beat two independent samples. The demo above shows
-                            exactly this guarantee at work.
-                        </p>
-                    </article>
-
-                    <article class="mc-theorem">
-                        <span class="tag">Control variates</span>
-                        <h3>Borrowing accuracy from a known expectation</h3>
-                        <div class="mc-formula">
-                            Var(<var>Y</var> &minus; &beta;*(<var>X</var> &minus; E[<var>X</var>])) = (1 &minus; &rho;&sup2;<sub><var>XY</var></sub>)&thinsp;Var(<var>Y</var>)
-                        </div>
-                        <p>
-                            If a quantity <var>X</var> correlated with the payoff has a known mean, the
-                            estimator can be corrected by the observed error in <var>X</var>. At the optimal
-                            coefficient &beta;* = Cov(<var>Y</var>,&thinsp;<var>X</var>)/Var(<var>X</var>), the variance is multiplied
-                            by 1 &minus; &rho;&sup2;: a correlation of 0.95 cuts the required samples by roughly 10&times;.
-                        </p>
-                    </article>
+            <section class="side" aria-labelledby="results-title">
+                <div class="side-head">
+                    <h2 id="results-title">Key results from the paper</h2>
+                    <p>
+                        The paper’s emphasis is on <em>why</em> these techniques work, not only
+                        that they do: why plain Monte Carlo is slow, then three of its four
+                        remedies, each with its variance worked out.
+                    </p>
                 </div>
+                <div class="side-body">
+                    <div class="mc-theorems">
+                        <section class="mc-theorem" aria-labelledby="thm-1">
+                            <h3 id="thm-1">The problem with plain Monte Carlo</h3>
+                            <p class="mc-formula">
+                                <span class="sqrt">&radic;<span class="radicand"><var>n</var></span></span>&thinsp;(<var>Y&#772;</var><sub><var>n</var></sub> &minus; <var>&mu;</var>) &rArr; N(0,&thinsp;<var>&sigma;</var><sup>2</sup>)
+                            </p>
+                            <p>
+                                Its error shrinks only like
+                                <span class="m">1/<span class="sqrt">&radic;<span class="radicand"><var>n</var></span></span></span>.
+                                Here <span class="m"><var>Y&#772;</var><sub><var>n</var></sub></span> averages
+                                <var>n</var> simulated discounted payoffs <var>Y</var>, whose mean
+                                <span class="m"><var>&mu;</var> = E[<var>Y</var>]</span> is the option price
+                                and whose variance is
+                                <span class="m"><var>&sigma;</var><sup>2</sup> = Var(<var>Y</var>)</span>;
+                                this <var>&sigma;</var> is not the volatility on the slider above.
+                                By the central limit theorem, the estimator’s 95% confidence interval
+                                has half-width
+                                <span class="m">1.96&thinsp;<var>&sigma;</var>/<span class="sqrt">&radic;<span class="radicand"><var>n</var></span></span></span>,
+                                so one extra digit of accuracy costs 100&times; the samples. The
+                                practical way forward is to shrink the payoff’s standard deviation
+                                <var>&sigma;</var> itself, which is what variance reduction does.
+                            </p>
+                        </section>
 
-                <h2>What it covers</h2>
-                <ul>
-                    <li>Option pricing under the Black-Scholes framework, simulated via Monte Carlo</li>
-                    <li>Variance reduction techniques, including antithetic variates and control variates</li>
-                    <li>Mathematical proofs of convergence and variance reduction guarantees</li>
-                    <li>Comparison of simulation accuracy against closed-form pricing formulas</li>
-                </ul>
+                        <section class="mc-theorem" aria-labelledby="thm-2">
+                            <h3 id="thm-2">Antithetic variates</h3>
+                            <p class="mc-formula">
+                                <span class="eq-part">Var(<var>Y&#772;</var><sub>AV</sub>) = <span class="frac"><span class="num"><var>&sigma;</var><sup>2</sup></span><span class="den">2<var>n</var></span></span>(1 + <var>&rho;</var>),</span>
+                                <span class="eq-part eq-next"><var>&rho;</var> = Corr(<var>f</var>(<var>Z</var>),&thinsp;<var>f</var>(&minus;<var>Z</var>))</span>
+                            </p>
+                            <p>
+                                For monotone payoffs, mirrored samples never hurt, and usually help.
+                                Each draw <var>Z</var> is paired with its mirror image
+                                <span class="m">&minus;<var>Z</var></span> and the two payoffs are
+                                averaged. With <var>n</var> pairs, that is
+                                <span class="m">2<var>n</var></span> payoff evaluations; plain Monte
+                                Carlo on the same budget has variance
+                                <span class="m"><var>&sigma;</var><sup>2</sup>/2<var>n</var></span>, so
+                                the pairs do better exactly when <span class="m"><var>&rho;</var> &lt; 0</span>.
+                                A standard result the paper builds on: when the payoff is a monotone
+                                function of <var>Z</var>, as the call in the demo above is,
+                                <span class="m"><var>&rho;</var> &le; 0</span>. For a payoff that is not
+                                monotone, such as a butterfly spread, the paper notes that mirrored
+                                samples can increase the variance instead.
+                            </p>
+                        </section>
 
-                <h2>Tech stack</h2>
-                <ul>
-                    <li>Python for simulation and numerical experiments</li>
-                    <li>Mathematical proofs written up in LaTeX</li>
-                </ul>
+                        <section class="mc-theorem" aria-labelledby="thm-3">
+                            <h3 id="thm-3">Control variates</h3>
+                            <p class="mc-formula">
+                                <span class="eq-part">Var(<var>Y</var> &minus; <var>&beta;</var><sup>*</sup>(<var>X</var> &minus; E[<var>X</var>]))</span>
+                                <span class="eq-part eq-cont">= (1 &minus; <var>&rho;</var><span class="ss"><sup>2</sup><sub><var>XY</var></sub></span>)&thinsp;Var(<var>Y</var>)</span>
+                            </p>
+                            <p>
+                                Borrowing accuracy from a known expectation. If a quantity <var>X</var>
+                                correlated with the payoff has a known mean, the estimator can be
+                                corrected by the observed error in <var>X</var>. At the optimal
+                                coefficient
+                                <span class="m"><var>&beta;</var><sup>*</sup> = Cov(<var>Y</var>,&thinsp;<var>X</var>)/Var(<var>X</var>)</span>,
+                                the variance is multiplied by
+                                <span class="m">1 &minus; <var>&rho;</var><span class="ss"><sup>2</sup><sub><var>XY</var></sub></span></span>:
+                                a correlation of 0.95 cuts the required samples by roughly 10&times;.
+                                The paper derives this variance.
+                            </p>
+                        </section>
 
-                <a class="project-link" href="https://github.com/BarnabasSng/Monte-Carlo-Simulations-and-their-Applications-in-Finance/blob/master/MA4198_BarnabasSng.pdf" target="_blank" rel="noopener">Read the paper</a>
-                <br>
-                <a class="back-link" href="../index.html#projects">&larr; Back to projects</a>
+                        <section class="mc-theorem" aria-labelledby="thm-4">
+                            <h3 id="thm-4">Stratified sampling</h3>
+                            <p class="mc-formula">
+                                <span class="eq-part">Var(<var>Y&#772;</var><sub>strat</sub>)</span>
+                                <span class="eq-part eq-cont">= <span class="frac"><span class="num">1</span><span class="den"><var>n</var></span></span><span class="bigsum"><span class="op">&sum;</span><span class="lim"><var>j</var></span></span><var>p</var><sub><var>j</var></sub>&thinsp;<var>&sigma;</var><span class="ss"><sup>2</sup><sub><var>j</var></sub></span> &le; <span class="frac"><span class="num"><var>&sigma;</var><sup>2</sup></span><span class="den"><var>n</var></span></span></span>
+                            </p>
+                            <p>
+                                Sampling every stratum in proportion never hurts. Split the range of
+                                the random input into strata with probabilities
+                                <span class="m"><var>p</var><sub><var>j</var></sub></span>, and draw
+                                <span class="m"><var>n</var><sub><var>j</var></sub> = <var>n</var><var>p</var><sub><var>j</var></sub></span>
+                                of the <var>n</var> samples from stratum <var>j</var>, where the payoff
+                                has mean <span class="m"><var>&mu;</var><sub><var>j</var></sub></span> and
+                                variance <span class="m"><var>&sigma;</var><span class="ss"><sup>2</sup><sub><var>j</var></sub></span></span>.
+                                By the law of total variance,
+                                <span class="m"><var>&sigma;</var><sup>2</sup> = &sum;<sub><var>j</var></sub>&thinsp;<var>p</var><sub><var>j</var></sub><var>&sigma;</var><span class="ss"><sup>2</sup><sub><var>j</var></sub></span></span>
+                                <span class="m">+ &sum;<sub><var>j</var></sub>&thinsp;<var>p</var><sub><var>j</var></sub>(<var>&mu;</var><sub><var>j</var></sub> &minus; <var>&mu;</var>)<sup>2</sup></span>,
+                                and stratifying removes the second sum: per sample, the saving is
+                                exactly the between-strata variance. The paper proves this result
+                                (its Theorem 5).
+                            </p>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="side" aria-labelledby="covers-title">
+                <div class="side-head">
+                    <h2 id="covers-title">What the paper covers</h2>
+                    <p>
+                        It follows chapters 3, 4, 6 and 7 of Hui Wang’s textbook
+                        <cite>Monte Carlo Simulation with Applications to Finance</cite>.
+                    </p>
+                </div>
+                <div class="side-body">
+                    <ul>
+                        <li>Arbitrage-free option pricing under <span class="nobr">Black&ndash;Scholes</span>, and plain Monte Carlo with its standard error</li>
+                        <li>A floating-strike lookback put, priced along a discretised path and by sampling the running maximum exactly; the discretised path underestimates the payoff</li>
+                        <li>Four variance-reduction techniques: antithetic sampling on a European call, control variates on a straddle, stratified sampling (also combined with antithetic sampling) and importance sampling, including the cross-entropy method</li>
+                        <li>Proofs, among them the distribution of Brownian motion’s running maximum, why stratified sampling with proportional allocation never increases variance, and the optimal importance-sampling shift</li>
+                    </ul>
+                    <p class="link-line"><a href="https://github.com/BarnabasSng/Monte-Carlo-Simulations-and-their-Applications-in-Finance/blob/master/MA4198_BarnabasSng.pdf">Read the full paper (PDF)</a></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page-end">
+            <div class="wrap">
+                <nav class="more-work" aria-labelledby="more-title">
+                    <h2 id="more-title">More projects</h2>
+                    <ul>
+                        <li><a href="aurora-calendar.html">Aurora Calendar</a></li>
+                        <li><a href="hdb-resale-predictor.html">Singapore HDB resale price predictor</a></li>
+                    </ul>
+                </nav>
+                <p class="end-contact">To talk about this project, email <a href="mailto:barnabassng10@gmail.com">barnabassng10@gmail.com</a>.</p>
             </div>
-        </section>
-
+        </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Barnabas Sng</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Barnabas Sng</p>
+            <ul class="footer-links">
+                <li><a href="mailto:barnabassng10@gmail.com">Email</a></li>
+                <li><a href="../files/Barnabas_Sng_resume.pdf">Resume (PDF)</a></li>
+                <li><a href="https://github.com/BarnabasSng">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/barnabas-sng">LinkedIn</a></li>
+            </ul>
+        </div>
     </footer>
 
     <script src="../js/main.js"></script>

@@ -14,17 +14,31 @@
     const N_PATHS = 60;
     const N_STEPS = 120;
 
+    // Colours and fonts come from the custom properties in css/style.css, the
+    // same tokens the .mc-key--* swatches in css/monte-carlo-demo.css use, so
+    // the legend always matches what is drawn. One colour map for every
+    // mathematical figure on the site:
+    //   itm   paths that end in the money (they pay out)   --fig-itm
+    //   otm   paths that expire worthless                  --fig-otm
+    //   plain plain Monte Carlo                            --fig-plain
+    //   anti  antithetic variates                          --fig-anti
+    //   exact Black-Scholes exact price and the strike,
+    //         always drawn dashed                          --fig-exact
+    const rootStyle = getComputedStyle(document.documentElement);
+    const token = (name, fallback) => rootStyle.getPropertyValue(name).trim() || fallback;
     const COLOR = {
-        violet: '#a78bfa',
-        teal: '#34d399',
-        gray: 'rgba(160, 155, 180, 0.35)',
-        violetPath: 'rgba(167, 139, 250, 0.4)',
-        muted: '#8a879a',
-        grid: '#2a2536',
-        axis: '#4a4162',
-        ink: '#f1eef7',
-        bg: '#1d1926'
+        itm: token('--fig-itm', '#9fd9bf'),
+        otm: token('--fig-otm', '#e3a79b'),
+        plain: token('--fig-plain', '#ede9e0'),
+        anti: token('--fig-anti', '#9fd9bf'),
+        exact: token('--fig-exact', '#c3ccc6'),
+        grid: token('--fig-grid', '#22332d'),
+        axis: token('--fig-axis', '#46625a'),
+        label: token('--text-muted', '#94a59d'),
+        bg: token('--surface', '#1a2a25')
     };
+    const SANS = token('--sans', '"Fira Sans", system-ui, sans-serif');
+    const MATH = token('--math', '"STIX Two Text", Georgia, serif');
 
     function mulberry32(a) {
         return () => {
@@ -145,14 +159,16 @@
 
     const M = { top: 10, right: 14, bottom: 26, left: 46 };
 
+    // Sized from the layout box, which no transform can distort.
     function setupCanvas(canvas) {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
         const ctx = canvas.getContext('2d');
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { ctx, w: rect.width, h: rect.height };
+        return { ctx, w, h };
     }
 
     function niceTicks(lo, hi, count) {
@@ -170,8 +186,8 @@
 
     function drawFrame(ctx, w, h, yTicks, yScale, fmt) {
         ctx.clearRect(0, 0, w, h);
-        ctx.font = '11px Inter, system-ui, sans-serif';
-        ctx.fillStyle = COLOR.muted;
+        ctx.font = '11px ' + SANS;
+        ctx.fillStyle = COLOR.label;
         ctx.strokeStyle = COLOR.grid;
         ctx.lineWidth = 1;
         yTicks.forEach((t) => {
@@ -193,7 +209,8 @@
     }
 
     function drawXTick(ctx, x, h, label) {
-        ctx.fillStyle = COLOR.muted;
+        ctx.font = '11px ' + SANS;
+        ctx.fillStyle = COLOR.label;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillText(label, x, h - M.bottom + 7);
@@ -211,9 +228,38 @@
         ctx.restore();
     }
 
+    // "Strike K = 90", with K set as a mathematical variable, right-aligned
+    // at x and haloed in the panel colour so it stays legible over paths.
+    function strikeLabel(ctx, x, y) {
+        const parts = [
+            ['Strike ', '11px ' + SANS],
+            ['K', 'italic 13px ' + MATH],
+            ['\u2009=\u2009' + K, '13px ' + MATH]
+        ];
+        let width = 0;
+        parts.forEach(([text, font]) => {
+            ctx.font = font;
+            width += ctx.measureText(text).width;
+        });
+        let cx = x - width;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.lineJoin = 'round';
+        parts.forEach(([text, font]) => {
+            ctx.font = font;
+            ctx.strokeStyle = COLOR.bg;
+            ctx.lineWidth = 3;
+            ctx.strokeText(text, cx, y);
+            ctx.fillStyle = COLOR.label;
+            ctx.fillText(text, cx, y);
+            cx += ctx.measureText(text).width;
+        });
+    }
+
     // ---- Paths chart ----
 
     const pathsWrap = document.getElementById('mc-paths-wrap');
+    const pathsLive = document.getElementById('mc-paths-live');
     const pathsCanvas = document.getElementById('mc-paths');
     const pathsTip = pathsWrap.querySelector('.mc-tip');
     const pathsHair = pathsWrap.querySelector('.mc-crosshair');
@@ -241,9 +287,10 @@
 
         ctx.lineWidth = 1.25;
         ctx.lineJoin = 'round';
-        // Worthless paths first so in-the-money paths sit on top
+        // Worthless paths first, so the paths that pay out sit on top
         [false, true].forEach((itm) => {
-            ctx.strokeStyle = itm ? COLOR.violetPath : COLOR.gray;
+            ctx.strokeStyle = itm ? COLOR.itm : COLOR.otm;
+            ctx.globalAlpha = itm ? 0.45 : 0.4;
             sim.paths.forEach((p) => {
                 if ((p[N_STEPS] > K) !== itm) return;
                 ctx.beginPath();
@@ -252,15 +299,10 @@
                 ctx.stroke();
             });
         });
+        ctx.globalAlpha = 1;
 
-        dashedLine(ctx, M.left, w - M.right, Math.round(ys(K)), COLOR.muted);
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'bottom';
-        ctx.strokeStyle = COLOR.bg;
-        ctx.lineWidth = 3;
-        ctx.strokeText('Strike K = ' + K, w - M.right, ys(K) - 3);
-        ctx.fillStyle = COLOR.muted;
-        ctx.fillText('Strike K = ' + K, w - M.right, ys(K) - 3);
+        dashedLine(ctx, M.left, w - M.right, Math.round(ys(K)), COLOR.exact);
+        strikeLabel(ctx, w - M.right, ys(K) - 5);
 
         pathsGeom = { w, h, xs, ys };
     }
@@ -272,26 +314,36 @@
         return { med: q(0.5), p10: q(0.1), p90: q(0.9), pct: Math.round(100 * above / vals.length) };
     }
 
+    // Shows the reading at one time step, and returns it as a sentence for
+    // the live region (read out on keyboard moves only).
     function showPathsTip(step) {
         const g = pathsGeom;
         const s = pathsStats(step);
-        const months = (step / N_STEPS) * 12;
+        const month = ((step / N_STEPS) * 12).toFixed(1);
         const x = g.xs(step);
+        // Celadon marks paths that end above the strike, so the key belongs
+        // only to the count at expiry; earlier counts are of where paths are.
+        const atExpiry = step === N_STEPS;
+        const share = atExpiry ? 'of paths pay out' : 'of paths above the strike';
         pathsHair.style.display = 'block';
         pathsHair.style.left = x + 'px';
         pathsHair.style.height = (g.h - M.bottom) + 'px';
         pathsTip.replaceChildren(
-            tipHead('Month ' + months.toFixed(1)),
-            tipRow('mc-key--violet', s.med.toFixed(1), 'median price'),
-            tipRow('mc-key--gray', s.p10.toFixed(0) + ' to ' + s.p90.toFixed(0), '10th to 90th pct'),
-            tipRow('mc-key--dash', s.pct + '%', 'of paths above strike')
+            tipHead('Month ' + month),
+            tipRow(null, s.med.toFixed(1), 'median price'),
+            tipRow(null, s.p10.toFixed(0) + ' to ' + s.p90.toFixed(0), '10th to 90th percentile'),
+            tipRow(atExpiry ? 'mc-key--itm' : null, s.pct + '%', share)
         );
         placeTip(pathsTip, pathsWrap, x);
+        return 'Month ' + month + ': median price ' + s.med.toFixed(1) +
+            ', 10th to 90th percentile ' + s.p10.toFixed(0) + ' to ' + s.p90.toFixed(0) +
+            ', ' + s.pct + '% ' + share + '.';
     }
 
     // ---- Convergence chart ----
 
     const convWrap = document.getElementById('mc-conv-wrap');
+    const convLive = document.getElementById('mc-conv-live');
     const convCanvas = document.getElementById('mc-conv');
     const convTip = convWrap.querySelector('.mc-tip');
     const convHair = convWrap.querySelector('.mc-crosshair');
@@ -318,12 +370,12 @@
             drawXTick(ctx, xs(n), h, n.toLocaleString('en-US'));
         });
 
-        dashedLine(ctx, M.left, w - M.right, Math.round(ys(sim.bs)), COLOR.muted);
+        dashedLine(ctx, M.left, w - M.right, Math.round(ys(sim.bs)), COLOR.exact);
 
         ctx.lineWidth = 2;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
-        [['plain', COLOR.violet], ['anti', COLOR.teal]].forEach(([key, color]) => {
+        [['plain', COLOR.plain], ['anti', COLOR.anti]].forEach(([key, color]) => {
             ctx.strokeStyle = color;
             ctx.beginPath();
             sim.est.forEach((e, i) => {
@@ -340,16 +392,20 @@
     function showConvTip(idx) {
         const e = current.est[idx];
         const x = convGeom.xs(e.n);
+        const samples = e.n.toLocaleString('en-US') + ' payoff samples';
         convHair.style.display = 'block';
         convHair.style.left = x + 'px';
         convHair.style.height = (convGeom.h - M.bottom) + 'px';
         convTip.replaceChildren(
-            tipHead(e.n.toLocaleString('en-US') + ' payoff samples'),
-            tipRow('mc-key--violet', e.plain.toFixed(3), 'plain Monte Carlo'),
-            tipRow('mc-key--teal', e.anti.toFixed(3), 'antithetic variates'),
-            tipRow('mc-key--dash', current.bs.toFixed(3), 'Black-Scholes exact')
+            tipHead(samples),
+            tipRow('mc-key--plain', e.plain.toFixed(3), 'plain Monte Carlo'),
+            tipRow('mc-key--anti', e.anti.toFixed(3), 'antithetic variates'),
+            tipRow('mc-key--exact', current.bs.toFixed(3), 'Black–Scholes exact')
         );
         placeTip(convTip, convWrap, x);
+        return samples + ': plain Monte Carlo ' + e.plain.toFixed(3) +
+            ', antithetic variates ' + e.anti.toFixed(3) +
+            ', Black–Scholes exact ' + current.bs.toFixed(3) + '.';
     }
 
     // ---- Tooltip helpers ----
@@ -361,23 +417,28 @@
         return div;
     }
 
+    // keyClass names the series the value belongs to; null leaves the key
+    // slot empty so the values still line up.
     function tipRow(keyClass, value, label) {
         const row = document.createElement('div');
         row.className = 'mc-tip-row';
         const key = document.createElement('span');
-        key.className = 'mc-key ' + keyClass;
+        key.className = 'mc-key ' + (keyClass || 'mc-key--none');
         const strong = document.createElement('strong');
         strong.textContent = value;
         row.append(key, strong, document.createTextNode(' ' + label));
         return row;
     }
 
+    // Beside the crosshair, flipped to its left near the right edge, and
+    // always kept inside the chart, so it never runs off a phone's screen.
     function placeTip(tip, wrap, x) {
         tip.style.display = 'block';
         tip.style.top = '8px';
         const width = tip.offsetWidth;
         const flip = x + 14 + width > wrap.clientWidth;
-        tip.style.left = flip ? (x - width - 14) + 'px' : (x + 14) + 'px';
+        const left = flip ? x - width - 14 : x + 14;
+        tip.style.left = Math.max(0, Math.min(wrap.clientWidth - width, left)) + 'px';
     }
 
     function hideTip(wrap) {
@@ -385,8 +446,15 @@
         wrap.querySelector('.mc-crosshair').style.display = 'none';
     }
 
-    function bindHover(wrap, indexCount, nearestIdx, show) {
+    // The charts are images to assistive technology, so a keyboard reading
+    // is also written as a sentence into a polite live region beside each.
+    function bindHover(wrap, live, indexCount, nearestIdx, show) {
         let focusIdx = -1;
+        const quiet = () => {
+            focusIdx = -1;
+            hideTip(wrap);
+            live.textContent = '';
+        };
         wrap.addEventListener('pointermove', (ev) => {
             const rect = wrap.getBoundingClientRect();
             show(nearestIdx(ev.clientX - rect.left));
@@ -397,8 +465,7 @@
         });
         wrap.addEventListener('keydown', (ev) => {
             if (ev.key === 'Escape') {
-                focusIdx = -1;
-                hideTip(wrap);
+                quiet();
                 return;
             }
             if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
@@ -406,18 +473,17 @@
             const step = ev.key === 'ArrowRight' ? 1 : -1;
             focusIdx = Math.max(0, Math.min(indexCount() - 1,
                 (focusIdx < 0 ? Math.floor(indexCount() / 2) : focusIdx) + step));
-            show(focusIdx);
+            live.textContent = show(focusIdx);
         });
-        wrap.addEventListener('blur', () => {
-            focusIdx = -1;
-            hideTip(wrap);
-        });
+        wrap.addEventListener('blur', quiet);
     }
 
     // ---- Stats row ----
 
+    // The half-width of the 95% confidence interval, written as the homepage
+    // writes it: "95% CI ± 0.234".
     function fmtCi(stat) {
-        return '±95% CI ' + (1.96 * stat.se).toFixed(3);
+        return '95% CI ± ' + (1.96 * stat.se).toFixed(3);
     }
 
     function renderStats(sim) {
@@ -426,7 +492,11 @@
         document.getElementById('mc-stat-plain-ci').textContent = fmtCi(sim.plain);
         document.getElementById('mc-stat-anti').textContent = sim.anti.mean.toFixed(3);
         document.getElementById('mc-stat-anti-ci').textContent = fmtCi(sim.anti);
-        document.getElementById('mc-stat-vrf').textContent = sim.vrf.toFixed(1) + '×';
+        // The multiplication sign is set in the maths font (see .mc-times).
+        const times = document.createElement('span');
+        times.className = 'mc-times';
+        times.textContent = '×';
+        document.getElementById('mc-stat-vrf').replaceChildren(sim.vrf.toFixed(1), times);
     }
 
     // ---- Wiring ----
@@ -434,22 +504,38 @@
     let seed = 20260702;
     let current = null;
 
+    function redraw() {
+        if (!current) return;
+        drawPaths(current);
+        drawConv(current);
+        hideTip(pathsWrap);
+        hideTip(convWrap);
+        pathsLive.textContent = '';
+        convLive.textContent = '';
+    }
+
     function run() {
         const sigma = Number(sigmaInput.value) / 100;
         sigmaOut.value = sigmaInput.value + '%';
+        sigmaInput.setAttribute('aria-valuetext', sigmaInput.value + '%');
         current = simulate(sigma, seed);
-        drawPaths(current);
-        drawConv(current);
         renderStats(current);
-        hideTip(pathsWrap);
-        hideTip(convWrap);
+        redraw();
     }
 
     const sigmaInput = document.getElementById('mc-sigma');
     const sigmaOut = document.getElementById('mc-sigma-out');
 
+    // The slider's filled share, for its celadon track (monte-carlo-demo.css).
+    function fill() {
+        const share = (sigmaInput.value - sigmaInput.min) / (sigmaInput.max - sigmaInput.min);
+        sigmaInput.style.setProperty('--p', (share * 100).toFixed(1) + '%');
+    }
+    fill();
+
     let raf = null;
     sigmaInput.addEventListener('input', () => {
+        fill();
         if (raf) return;
         raf = requestAnimationFrame(() => {
             raf = null;
@@ -462,7 +548,7 @@
         run();
     });
 
-    bindHover(pathsWrap,
+    bindHover(pathsWrap, pathsLive,
         () => N_STEPS + 1,
         (px) => {
             const g = pathsGeom;
@@ -471,7 +557,7 @@
         },
         showPathsTip);
 
-    bindHover(convWrap,
+    bindHover(convWrap, convLive,
         () => current.est.length,
         (px) => {
             let best = 0, bestD = Infinity;
@@ -487,13 +573,17 @@
         let first = true;
         new ResizeObserver(() => {
             if (first) { first = false; return; }
-            if (!current) return;
-            drawPaths(current);
-            drawConv(current);
-            hideTip(pathsWrap);
-            hideTip(convWrap);
+            redraw();
         }).observe(demo);
     }
 
     run();
+
+    // The canvases draw text in the page fonts; draw again once they load.
+    if (document.fonts && document.fonts.load) {
+        Promise.all(['11px ' + SANS, 'italic 13px ' + MATH, '13px ' + MATH]
+            .map((font) => document.fonts.load(font).catch(() => null)))
+            .then(() => document.fonts.ready)
+            .then(redraw, redraw);
+    }
 })();
